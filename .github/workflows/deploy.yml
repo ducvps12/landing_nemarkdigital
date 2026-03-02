@@ -1,0 +1,43 @@
+name: Deploy to Production
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Sync files to server
+        uses: easingthemes/ssh-deploy@v5
+        with:
+          SSH_PRIVATE_KEY: ${{ secrets.SERVER_SSH_KEY }}
+          REMOTE_HOST: ${{ secrets.SERVER_HOST }}
+          REMOTE_USER: ${{ secrets.SERVER_USER }}
+          REMOTE_PORT: ${{ secrets.SERVER_PORT }}
+          SOURCE: "./"
+          TARGET: "/www/wwwroot/landing_page/"
+          EXCLUDE: "node_modules/, .next/, .git/, .env.local"
+
+      - name: Build and restart app
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          port: ${{ secrets.SERVER_PORT }}
+          command_timeout: 10m
+          script: |
+            export PATH="/www/server/nodejs/v24.11.1/bin:$PATH"
+            cd /www/wwwroot/landing_page
+            npm install --production=false
+            npm run build
+            pkill -f "next start" 2>/dev/null || true
+            sleep 2
+            PORT=4001 nohup npx next start -p 4001 > /www/wwwlogs/node_landing.log 2>&1 &
+            sleep 3
+            curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:4001 || echo "Waiting..."
+            echo "Deploy complete!"

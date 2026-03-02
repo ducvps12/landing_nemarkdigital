@@ -1,0 +1,406 @@
+{
+    "header": {
+        "about": "Giới thiệu",
+        "services": "Dịch vụ",
+        "solutions": "Giải pháp cho Startup",
+        "projects": "Dự án",
+        "careers": "Tuyển dụng",
+        "news": "Tin Tức",
+        "contact": "Tư vấn ngay",
+        "home": "Trang chủ",
+        "contactUs": "Liên hệ",
+        "servicesMenu": {
+            "servicesTitle": "Dịch vụ",
+            "webAppDesign": "Thiết kế Web App",
+            "websiteDesign": "Thiết kế Website",
+            "appDesign": "Thiết kế App",
+            "websiteSolutions": "Giải pháp Website & Hệ thống",
+            "upgradeOptimize": "Nâng cấp & tối ưu website",
+            "maintenance": "Bảo trì – vận hành website",
+            "speedSecurity": "Tăng tốc & bảo mật website",
+            "apiIntegration": "Tích hợp thanh toán, API, CRM",
+            "seoMarketing": "Dịch vụ SEO & Marketing số",
+            "seoOverall": "SEO tổng thể website",
+            "seoAudit": "Audit & tư vấn SEO",
+            "infrastructure": "Hạ tầng & Tài khoản số",
+            "domainHosting": "Domain & Hosting",
+            "businessEmail": "Email doanh nghiệp",
+            "vps": "VPS (Virtual Private Server)",
+            "proxy": "Proxy / IP Proxy",
+            "infraManagement": "Quản lý – vận hành hạ tầng",
+            "systemSecurity": "Cấu hình – bảo mật hệ thống"
+        },
+        "solutionsMenu": {
+            "sme": "Giải pháp cho doanh nghiệp nhỏ & SME",
+            "startup": "Giải pháp cho startup",
+            "onlineSales": "Giải pháp bán hàng online",
+            "digitalConversion": "Giải pháp chuyển đổi số",
+            "digitalBranding": "Giải pháp xây dựng thương hiệu số"
+        },
+        "mobileMenu": {
+            "services": "Dịch vụ",
+            "solutions": "Giải pháp",
+            "blog": "BLOG NEMARK",
+            "newsLink": "Tin tức",
+            "careersLink": "Tuyển dụng"
+        }
+    },
+    "banner": {
+        "slide": "Slide",
+        "ctaButton": "Tư vấn miễn phí",
+        "slide1": {
+            "badge": "Nemark Digital Solutions",
+            "title": "Kiến tạo giải pháp số Nâng tầm thương hiệu",
+            "subtitle": "Đội ngũ chuyên gia 6+ năm kinh nghiệm, đồng hành cùng 16,000+ doanh nghiệp trong hành trình chuyển đổi số toàn diện."
+        },
+        "slide2": {
+            "badge": "Chiến lược & Sáng tạo",
+            "title": "Tư duy đột phá Giải pháp thực chiến",
+            "subtitle": "Thiết kế Website, App, SEO & Marketing số — mọi giải pháp được cá nhân hóa theo đặc thù kinh doanh của bạn."
+        },
+        "slide3": {
+            "badge": "Đối tác tăng trưởng",
+            "title": "Đồng hành lâu dài Tăng trưởng bền vững",
+            "subtitle": "Hạ tầng VPS/Proxy mạnh mẽ, hỗ trợ kỹ thuật 24/7, bảo mật an toàn — sự an tâm cho mọi doanh nghiệp."
+        }
+    },
+    "intro1": {
+        "stats": {
+            "customers": "Khách hàng",
+            "deployed": "Website / App đã triển khai",
+            "experience": "năm Kinh nghiệm",
+            "vps": "VPS / Proxy",
+            "systems": "Hệ thống",
+            "satisfaction": "Hài lòng"
+        },
+        "text1": "<strong>Nemark</strong> thấu hiểu rằng đằng sau mỗi thương hiệu là một khát vọng vươn xa. Với vai trò là <strong>người đồng hành chiến lược</strong>, chúng tôi mang đến hệ sinh thái <strong>giải pháp toàn diện</strong> để vẽ lại bản đồ tăng trưởng của bạn trên môi trường số – nơi mọi cơ hội kinh doanh đều được nắm bắt và hiện thực hóa một cách trọn vẹn.",
+        "text2": "<strong>Nemark</strong> tự hào là điểm tựa tin cậy của hơn 16.000+ Khách hàng trong suốt hành trình 6 năm định vị và nâng tầm thương hiệu. Với năng lực triển khai 860+ Website/App cùng 500+ hệ thống máy chủ vận hành ổn định, <strong>Nemark</strong> mang đến sự an tâm cho doanh nghiệp – điều đã được khẳng định qua niềm tin và sự hài lòng trọn vẹn của 98% đối tác đã đồng hành."
+    },
+    "intro2": {
+        "row1": {
+            "card1": {
+                "title": "Lý do Nemark được đối tác tin tưởng",
+                "description": "Nemark mang đến điểm tựa vững chắc thông qua các giải pháp Công nghệ & Marketing được cá nhân hóa chuyên sâu."
+            },
+            "card2": {
+                "title": "Đội ngũ trẻ & Tư duy đột phá",
+                "description": "Năng lượng dồi dào, luôn cập nhật công nghệ mới nhất để mang lại giải pháp sáng tạo."
+            },
+            "card3": {
+                "title": "Cải tiến liên tục",
+                "description": "Lấy sự hài lòng làm thước đo, luôn tinh chỉnh dịch vụ vượt trên kỳ vọng."
+            }
+        },
+        "row2": {
+            "card1": {
+                "title": "Chuyên môn cao",
+                "description": "Đội ngũ kỹ sư 5+ năm kinh nghiệm, cập nhật AI, Big Data, Cloud."
+            },
+            "card2": {
+                "title": "Hỗ trợ kỹ thuật 24/7",
+                "description": "Phản hồi sự cố trong 15 phút, hệ thống hoạt động ổn định."
+            },
+            "card3": {
+                "title": "Bảo mật an toàn",
+                "description": "Bảo mật thông tin tiên tiến, bảo vệ dữ liệu vững chắc và tin cậy."
+            },
+            "card4": {
+                "title": "Linh hoạt & Cá nhân hóa",
+                "description": "Thiết kế linh hoạt, tương thích đặc thù kinh doanh từng khách hàng."
+            }
+        }
+    },
+    "solutions": {
+        "subtitle": "Giải pháp",
+        "title": "Giải pháp của chúng tôi",
+        "description": "Hệ sinh thái công nghệ toàn diện giúp doanh nghiệp tăng trưởng bền vững",
+        "learnMore": "Tìm hiểu thêm",
+        "items": {
+            "webDev": {
+                "title": "Lập trình Web",
+                "description": "Xây dựng website chuẩn hiệu suất, dễ mở rộng theo nhu cầu doanh nghiệp."
+            },
+            "appDesign": {
+                "title": "Thiết kế App",
+                "description": "Phát triển ứng dụng di động hiện đại, tối ưu UX trên mọi thiết bị."
+            },
+            "uxui": {
+                "title": "Thiết kế UX/UI",
+                "description": "Tối ưu trải nghiệm giao diện, tăng tương tác và chuyển đổi."
+            },
+            "chatbot": {
+                "title": "Chatbot AI 24/7",
+                "description": "Tự động chăm sóc khách hàng liên tục, không gián đoạn."
+            },
+            "security": {
+                "title": "Bảo mật hệ thống",
+                "description": "Nâng cao tốc độ, bảo mật và độ ổn định cho hệ thống."
+            },
+            "operation": {
+                "title": "Vận hành Website",
+                "description": "Theo dõi, cập nhật và xử lý sự cố, đảm bảo hoạt động liên tục."
+            }
+        }
+    },
+    "feedback": {
+        "badge": "Khách hàng nói gì",
+        "title": "Phản hồi từ đối tác",
+        "description": "Hơn <span>16,000+</span> khách hàng đã tin tưởng và hài lòng với dịch vụ của chúng tôi",
+        "testimonials": {
+            "t1": {
+                "name": "Nguyễn Văn An",
+                "position": "CEO",
+                "company": "Tech Startup ABC",
+                "content": "Nemark đã giúp chúng tôi xây dựng hệ thống quản lý nội bộ hoàn chỉnh. Đội ngũ chuyên nghiệp, tận tâm và luôn sẵn sàng hỗ trợ 24/7. Dự án được bàn giao đúng tiến độ với chất lượng vượt mong đợi."
+            },
+            "t2": {
+                "name": "Trần Thị Bình",
+                "position": "Giám đốc Marketing",
+                "company": "Fashion Brand XYZ",
+                "content": "Website thương mại điện tử do Nemark thiết kế đã giúp doanh thu của chúng tôi tăng 300% trong 6 tháng. Giao diện đẹp, tốc độ nhanh và tối ưu SEO rất tốt. Đặc biệt ấn tượng với dịch vụ hậu mãi."
+            },
+            "t3": {
+                "name": "Lê Hoàng Nam",
+                "position": "Founder",
+                "company": "EdTech Solutions",
+                "content": "Chúng tôi đã hợp tác với nhiều đối tác nhưng Nemark là người hiểu rõ nhất về nhu cầu startup. Họ không chỉ code mà còn tư vấn chiến lược sản phẩm rất sát sao. Highly recommended!"
+            },
+            "t4": {
+                "name": "Phạm Minh Quân",
+                "position": "Trưởng phòng IT",
+                "company": "Manufacturing Corp",
+                "content": "Hệ thống ERP do Nemark triển khai đã số hóa hoàn toàn quy trình sản xuất của chúng tôi. Giảm 60% thời gian xử lý đơn hàng và tăng hiệu quả quản lý. Đầu tư rất xứng đáng!"
+            }
+        }
+    },
+    "projectSection": {
+        "title": "1000+ Dự án tiêu biểu từ",
+        "titleHighlight": "Nemark",
+        "description": "Dưới đây là những dự án thiết kế website trọn gói từ quy mô nhỏ đến lớn, giúp khách hàng tìm được giải pháp nâng tầm thương hiệu và tiếp cận khách hàng tiềm năng trên thị trường trực tuyến",
+        "categories": {
+            "all": "Tất cả",
+            "selling": "Bán hàng",
+            "interior": "Nội thất",
+            "realEstate": "Bất động sản",
+            "intro": "Giới thiệu",
+            "education": "Giáo dục"
+        },
+        "projects": {
+            "p1": "WEBSITE MỸ PHẨM HÀNG CAO CẤP",
+            "p2": "WEBSITE TRANG SỨC",
+            "p3": "WEBSITE BÁN BÓNG THỂ THAO",
+            "p4": "WEBSITE BÁN MÁY PHA CÀ PHÊ",
+            "p5": "WEBSITE KHÓA CỬA THÔNG MINH",
+            "p6": "WEBSITE THỜI TRANG NỮ",
+            "p7": "WEBSITE CHO THUÊ - MUA BÁN SIM SỐ ĐẸP",
+            "p8": "WEBSITE THIẾT BỊ THANG MÁY",
+            "p9": "WEBSITE KHÓA HỌC TARO"
+        }
+    },
+    "cta": {
+        "title": "Hãy Để Nemark Đồng Hành Cùng Bạn",
+        "subtitle": "Liên hệ ngay để được tư vấn miễn phí và nhận báo giá chi tiết",
+        "nameLabel": "Họ và tên",
+        "namePlaceholder": "Nhập họ và tên của bạn",
+        "emailLabel": "Email",
+        "phoneLabel": "Số điện thoại",
+        "serviceLabel": "Dịch vụ quan tâm",
+        "servicePlaceholder": "Chọn dịch vụ",
+        "messageLabel": "Nội dung chi tiết",
+        "messagePlaceholder": "Mô tả chi tiết về yêu cầu của bạn...",
+        "submitting": "Đang gửi...",
+        "submitButton": "Gửi yêu cầu tư vấn",
+        "successMessage": "Gửi yêu cầu thành công! Chúng tôi sẽ liên hệ với bạn sớm nhất.",
+        "errorMessage": "Có lỗi xảy ra. Vui lòng thử lại sau.",
+        "responseNote": "Chúng tôi sẽ phản hồi trong vòng <strong>15 phút</strong>",
+        "bottomText": "NEMARK – Kiến tạo giải pháp Website toàn diện & Tăng trưởng bền vững",
+        "services": {
+            "s1": "Thiết kế Website",
+            "s2": "Thiết kế App",
+            "s3": "SEO & Marketing",
+            "s4": "Giải pháp Startup",
+            "s5": "Hạ tầng & Tài khoản số",
+            "s6": "Bảo trì & Nâng cấp",
+            "s7": "Khác"
+        }
+    },
+    "services": {
+        "subtitle": "Lĩnh vực hoạt động",
+        "title": "Dịch vụ của chúng tôi",
+        "description": "Cung cấp hệ sinh thái giải pháp công nghệ toàn diện giúp doanh nghiệp bứt phá doanh thu.",
+        "detail": "CHI TIẾT",
+        "items": {
+            "websiteDesign": {
+                "title": "Thiết Kế Website",
+                "features": [
+                    "Giao diện chuẩn UI/UX",
+                    "Tối ưu SEO & Tốc độ",
+                    "Tương thích đa thiết bị",
+                    "Bảo mật cao, dễ quản trị",
+                    "Tặng Hosting & Domain"
+                ]
+            },
+            "websiteSolutions": {
+                "title": "Giải Pháp Website & Hệ Thống",
+                "features": [
+                    "Khôi phục Web bị Hack/Mã độc",
+                    "Xử lý lỗi Thanh toán & Vận tin",
+                    "Di dời Hosting & Dữ liệu an toàn",
+                    "Sửa lỗi hiển thị & Xử lý lỗi API",
+                    "Cài đặt SSL & Fix lỗi Plugin"
+                ]
+            },
+            "infrastructure": {
+                "title": "Hạ Tầng & Tài Khoản Số",
+                "features": [
+                    "Cung cấp Domain & Hosting",
+                    "Email doanh nghiệp uy tín",
+                    "VPS & Proxy tốc độ cao",
+                    "Bảo mật & Backup dữ liệu",
+                    "Hỗ trợ kỹ thuật 24/7"
+                ]
+            },
+            "maintenance": {
+                "title": "Bảo Trì & Chăm Sóc Web",
+                "features": [
+                    "Kiểm tra & Fix lỗi định kỳ",
+                    "Backup dữ liệu tự động",
+                    "Rà soát & vá lỗ hổng bảo mật",
+                    "Tối ưu Database & Tốc độ",
+                    "Hỗ trợ thay đổi nội dung nhỏ"
+                ]
+            },
+            "appDesign": {
+                "title": "Thiết Kế App",
+                "features": [
+                    "Số hóa quy trình vận hành",
+                    "Tích hợp CRM, HRM, POS",
+                    "Quản lý & Báo cáo Realtime",
+                    "Bảo mật dữ liệu nội bộ",
+                    "Thiết kế App theo yêu cầu"
+                ]
+            },
+            "seoMarketing": {
+                "title": "Dịch Vụ SEO & Marketing Số",
+                "features": [
+                    "SEO tổng thể bền vững",
+                    "Audit & chuẩn hóa Website",
+                    "Tăng trưởng Traffic tự nhiên",
+                    "Tối ưu tỷ lệ chuyển đổi",
+                    "Phủ sóng thương hiệu"
+                ]
+            },
+            "crm": {
+                "title": "Phần Mềm Quản Trị (CRM/HRM)",
+                "features": [
+                    "Quản lý khách hàng & Sales",
+                    "Chấm công & Tính lương tự động",
+                    "Kiểm soát kho & Đơn hàng",
+                    "Báo cáo chi tiết Realtime",
+                    "Phân quyền bảo mật đa cấp"
+                ]
+            },
+            "customApp": {
+                "title": "Lập Trình App Theo Yêu Cầu",
+                "features": [
+                    "Phân tích quy trình doanh nghiệp",
+                    "Thiết kế Dashboard chuyên biệt",
+                    "Xử lý luồng dữ liệu phức tạp",
+                    "Tích hợp API bên thứ ba",
+                    "Bàn giao Source Code gốc"
+                ]
+            }
+        }
+    },
+    "projects": {
+        "subtitle": "DỰ ÁN",
+        "title": "Dự Án Nổi Bật",
+        "viewAll": "Xem tất cả dự án",
+        "categories": {
+            "selling": "Bán hàng",
+            "intro": "Giới thiệu",
+            "interior": "Nội thất"
+        }
+    },
+    "footer": {
+        "companyName": "CÔNG TY TNHH TRUYỀN THÔNG GIẢI PHÁP SỐ NEMARK",
+        "taxId": "MST: 0111278699",
+        "addressFull": "Địa chỉ: Số nhà 19, Đường 452, Thôn Linh Sơn, Xã Hạ Bằng, Thành phố Hà Nội, Việt Nam",
+        "phone": "0914659183",
+        "email": "support@nemarkdigital.com",
+        "services": "Dịch vụ",
+        "infoTitle": "THÔNG TIN",
+        "info": {
+            "about": "Giới thiệu về Nemark",
+            "experts": "Đội ngũ chuyên gia",
+            "partners": "Đối tác & Khách hàng",
+            "careers": "Tuyển dụng",
+            "cooperation": "Liên hệ hợp tác"
+        },
+        "supportTitle": "HỖ TRỢ",
+        "support": {
+            "privacy": "Chính sách bảo mật thông tin",
+            "payment": "Chính sách thanh toán & Hoàn tiền",
+            "warranty": "Chính sách bảo hành & Bảo trì",
+            "delivery": "Quy trình bàn giao sản phẩm",
+            "complaints": "Quy định khiếu nại & Xử lý sự cố",
+            "invoice": "Hướng dẫn xuất hóa đơn VAT",
+            "feedback": "Góp ý chất lượng dịch vụ"
+        },
+        "serviceLinks": {
+            "websiteDesign": "Thiết kế Website",
+            "appDesign": "Thiết kế App",
+            "upgradeOptimize": "Nâng cấp & tối ưu website",
+            "maintenance": "Bảo trì – vận hành website",
+            "speedSecurity": "Tăng tốc & bảo mật website",
+            "apiIntegration": "Tích hợp thanh toán, API, CRM",
+            "seo": "SEO tổng thể website",
+            "domainHosting": "Domain & Hosting",
+            "businessEmail": "Email doanh nghiệp",
+            "vps": "VPS (Virtual Private Server)",
+            "proxy": "Proxy / IP Proxy"
+        },
+        "connectTitle": "Kết nối với chúng tôi",
+        "officeAddress": "Địa chỉ văn phòng",
+        "copyright": "© 2024 Nemark Network. All rights reserved.",
+        "consultNow": "Tư vấn ngay"
+    },
+    "mauWebsite": {
+        "heroTitle": "Bộ Sưu Tập",
+        "heroTitleHighlight": "Mẫu Website",
+        "heroDescription": "Khám phá hơn 100+ mẫu website đẹp, hiện đại và chuyên nghiệp. Tất cả đều được tối ưu SEO và responsive trên mọi thiết bị.",
+        "updating": "Cập nhật liên tục",
+        "rating": "Đánh giá 4.8/5",
+        "searchPlaceholder": "Tìm kiếm mẫu website...",
+        "templates": "mẫu website",
+        "noResults": "Không tìm thấy kết quả",
+        "noResultsDesc": "Thử tìm kiếm với từ khóa khác hoặc chọn danh mục khác",
+        "contactPrice": "Liên hệ",
+        "categories": {
+            "all": "Tất cả",
+            "fashion": "Thời trang",
+            "selling": "Bán hàng",
+            "cosmetics": "Mỹ phẩm",
+            "interior": "Nội thất",
+            "realEstate": "Bất động sản",
+            "education": "Giáo dục"
+        },
+        "websiteTitles": {
+            "w1": "Website Mỹ Phẩm Cao Cấp",
+            "w2": "Website Trang Sức Cao Cấp",
+            "w3": "Website Bán Bóng Thể Thao",
+            "w4": "Website Khóa Cửa Thông Minh",
+            "w5": "Website Máy Pha Cà Phê",
+            "w6": "Website Thời Trang Nữ"
+        }
+    },
+    "common": {
+        "learnMore": "Tìm hiểu thêm",
+        "contactUs": "Liên hệ",
+        "getStarted": "Bắt đầu ngay",
+        "viewMore": "Xem thêm",
+        "close": "Đóng",
+        "send": "Gửi",
+        "language": "Ngôn ngữ"
+    }
+}

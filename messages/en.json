@@ -1,0 +1,406 @@
+{
+    "header": {
+        "about": "About",
+        "services": "Services",
+        "solutions": "Startup Solutions",
+        "projects": "Projects",
+        "careers": "Careers",
+        "news": "News",
+        "contact": "Get a Quote",
+        "home": "Home",
+        "contactUs": "Contact Us",
+        "servicesMenu": {
+            "servicesTitle": "Services",
+            "webAppDesign": "Web App Design",
+            "websiteDesign": "Website Design",
+            "appDesign": "App Design",
+            "websiteSolutions": "Website & System Solutions",
+            "upgradeOptimize": "Website Upgrade & Optimization",
+            "maintenance": "Website Maintenance & Operation",
+            "speedSecurity": "Website Speed & Security",
+            "apiIntegration": "Payment, API & CRM Integration",
+            "seoMarketing": "SEO & Digital Marketing",
+            "seoOverall": "Comprehensive SEO",
+            "seoAudit": "SEO Audit & Consulting",
+            "infrastructure": "Digital Infrastructure & Accounts",
+            "domainHosting": "Domain & Hosting",
+            "businessEmail": "Business Email",
+            "vps": "VPS (Virtual Private Server)",
+            "proxy": "Proxy / IP Proxy",
+            "infraManagement": "Infrastructure Management & Operation",
+            "systemSecurity": "System Configuration & Security"
+        },
+        "solutionsMenu": {
+            "sme": "Solutions for SMEs & Small Business",
+            "startup": "Solutions for Startups",
+            "onlineSales": "Online Sales Solutions",
+            "digitalConversion": "Digital Transformation Solutions",
+            "digitalBranding": "Digital Brand Building Solutions"
+        },
+        "mobileMenu": {
+            "services": "Services",
+            "solutions": "Solutions",
+            "blog": "NEMARK BLOG",
+            "newsLink": "News",
+            "careersLink": "Careers"
+        }
+    },
+    "banner": {
+        "slide": "Slide",
+        "ctaButton": "Free Consultation",
+        "slide1": {
+            "badge": "Nemark Digital Solutions",
+            "title": "Building Digital Solutions Elevating Your Brand",
+            "subtitle": "Expert team with 6+ years of experience, partnering with 16,000+ businesses on their comprehensive digital transformation journey."
+        },
+        "slide2": {
+            "badge": "Strategy & Innovation",
+            "title": "Breakthrough Thinking Battle-tested Solutions",
+            "subtitle": "Website Design, App Development, SEO & Digital Marketing — every solution personalized to your unique business needs."
+        },
+        "slide3": {
+            "badge": "Growth Partner",
+            "title": "Long-term Partnership Sustainable Growth",
+            "subtitle": "Powerful VPS/Proxy infrastructure, 24/7 technical support, secure protection — peace of mind for every business."
+        }
+    },
+    "intro1": {
+        "stats": {
+            "customers": "Clients",
+            "deployed": "Websites / Apps Deployed",
+            "experience": "Years of Experience",
+            "vps": "VPS / Proxy",
+            "systems": "Systems",
+            "satisfaction": "Satisfaction"
+        },
+        "text1": "<strong>Nemark</strong> understands that behind every brand lies an aspiration to grow. As your <strong>strategic partner</strong>, we deliver a comprehensive <strong>ecosystem of solutions</strong> to redraw your growth map in the digital landscape — where every business opportunity is captured and fully realized.",
+        "text2": "<strong>Nemark</strong> is proud to be the trusted partner of over 16,000+ clients throughout a 6-year journey of positioning and elevating brands. With the capability of deploying 860+ Websites/Apps and 500+ stable server systems, <strong>Nemark</strong> brings peace of mind to businesses — a commitment affirmed by the trust and satisfaction of 98% of our partners."
+    },
+    "intro2": {
+        "row1": {
+            "card1": {
+                "title": "Why Partners Trust Nemark",
+                "description": "Nemark provides a solid foundation through deeply personalized Technology & Marketing solutions."
+            },
+            "card2": {
+                "title": "Young Team & Breakthrough Thinking",
+                "description": "Abundant energy, always updated with the latest technology to deliver creative solutions."
+            },
+            "card3": {
+                "title": "Continuous Improvement",
+                "description": "Using satisfaction as the benchmark, constantly refining services beyond expectations."
+            }
+        },
+        "row2": {
+            "card1": {
+                "title": "High Expertise",
+                "description": "Engineering team with 5+ years of experience, updated with AI, Big Data, Cloud."
+            },
+            "card2": {
+                "title": "24/7 Technical Support",
+                "description": "Incident response within 15 minutes, stable system operation."
+            },
+            "card3": {
+                "title": "Secure & Safe",
+                "description": "Advanced information security, robust and reliable data protection."
+            },
+            "card4": {
+                "title": "Flexible & Personalized",
+                "description": "Flexible design, compatible with each client's specific business needs."
+            }
+        }
+    },
+    "solutions": {
+        "subtitle": "Solutions",
+        "title": "Our Solutions",
+        "description": "A comprehensive technology ecosystem helping businesses achieve sustainable growth",
+        "learnMore": "Learn More",
+        "items": {
+            "webDev": {
+                "title": "Web Development",
+                "description": "Build performance-optimized websites, easily scalable to business needs."
+            },
+            "appDesign": {
+                "title": "App Design",
+                "description": "Develop modern mobile applications, optimized UX across all devices."
+            },
+            "uxui": {
+                "title": "UX/UI Design",
+                "description": "Optimize interface experience, increase engagement and conversions."
+            },
+            "chatbot": {
+                "title": "AI Chatbot 24/7",
+                "description": "Automated customer care continuously, without interruption."
+            },
+            "security": {
+                "title": "System Security",
+                "description": "Enhance speed, security and stability for your systems."
+            },
+            "operation": {
+                "title": "Website Operations",
+                "description": "Monitor, update and handle issues, ensuring continuous operation."
+            }
+        }
+    },
+    "feedback": {
+        "badge": "What clients say",
+        "title": "Partner Feedback",
+        "description": "Over <span>16,000+</span> clients have trusted and been satisfied with our services",
+        "testimonials": {
+            "t1": {
+                "name": "Nguyen Van An",
+                "position": "CEO",
+                "company": "Tech Startup ABC",
+                "content": "Nemark helped us build a complete internal management system. The team is professional, dedicated, and always ready to support 24/7. The project was delivered on time with quality beyond expectations."
+            },
+            "t2": {
+                "name": "Tran Thi Binh",
+                "position": "Marketing Director",
+                "company": "Fashion Brand XYZ",
+                "content": "The e-commerce website designed by Nemark helped our revenue increase by 300% in 6 months. Beautiful interface, fast speed, and excellent SEO optimization. Especially impressed with the after-sales service."
+            },
+            "t3": {
+                "name": "Le Hoang Nam",
+                "position": "Founder",
+                "company": "EdTech Solutions",
+                "content": "We have worked with many partners but Nemark understands startup needs the best. They don't just code but also provide close product strategy consulting. Highly recommended!"
+            },
+            "t4": {
+                "name": "Pham Minh Quan",
+                "position": "IT Manager",
+                "company": "Manufacturing Corp",
+                "content": "The ERP system deployed by Nemark has completely digitized our production process. Reduced order processing time by 60% and increased management efficiency. A very worthwhile investment!"
+            }
+        }
+    },
+    "projectSection": {
+        "title": "1000+ Outstanding Projects from",
+        "titleHighlight": "Nemark",
+        "description": "Below are comprehensive website design projects from small to large scale, helping clients find solutions to elevate their brand and reach potential customers in the online market",
+        "categories": {
+            "all": "All",
+            "selling": "E-commerce",
+            "interior": "Interior",
+            "realEstate": "Real Estate",
+            "intro": "Corporate",
+            "education": "Education"
+        },
+        "projects": {
+            "p1": "PREMIUM COSMETICS WEBSITE",
+            "p2": "JEWELRY WEBSITE",
+            "p3": "SPORTS BALL SALES WEBSITE",
+            "p4": "COFFEE MACHINE SALES WEBSITE",
+            "p5": "SMART DOOR LOCK WEBSITE",
+            "p6": "WOMEN'S FASHION WEBSITE",
+            "p7": "SIM CARD RENTAL & SALES WEBSITE",
+            "p8": "ELEVATOR EQUIPMENT WEBSITE",
+            "p9": "TARO COURSE WEBSITE"
+        }
+    },
+    "cta": {
+        "title": "Let Nemark Be Your Partner",
+        "subtitle": "Contact us now for free consultation and detailed pricing",
+        "nameLabel": "Full Name",
+        "namePlaceholder": "Enter your full name",
+        "emailLabel": "Email",
+        "phoneLabel": "Phone Number",
+        "serviceLabel": "Service of Interest",
+        "servicePlaceholder": "Select a service",
+        "messageLabel": "Detailed Description",
+        "messagePlaceholder": "Describe your requirements in detail...",
+        "submitting": "Sending...",
+        "submitButton": "Submit Consultation Request",
+        "successMessage": "Request submitted successfully! We will contact you as soon as possible.",
+        "errorMessage": "An error occurred. Please try again later.",
+        "responseNote": "We will respond within <strong>15 minutes</strong>",
+        "bottomText": "NEMARK – Building Comprehensive Website Solutions & Sustainable Growth",
+        "services": {
+            "s1": "Website Design",
+            "s2": "App Design",
+            "s3": "SEO & Marketing",
+            "s4": "Startup Solutions",
+            "s5": "Infrastructure & Digital Accounts",
+            "s6": "Maintenance & Upgrades",
+            "s7": "Other"
+        }
+    },
+    "services": {
+        "subtitle": "Areas of Expertise",
+        "title": "Our Services",
+        "description": "Providing a comprehensive technology ecosystem to help businesses achieve breakthrough revenue growth.",
+        "detail": "DETAILS",
+        "items": {
+            "websiteDesign": {
+                "title": "Website Design",
+                "features": [
+                    "Standard UI/UX Interface",
+                    "SEO & Speed Optimization",
+                    "Multi-device Compatible",
+                    "High Security, Easy Management",
+                    "Free Hosting & Domain"
+                ]
+            },
+            "websiteSolutions": {
+                "title": "Website & System Solutions",
+                "features": [
+                    "Recover Hacked/Malware Websites",
+                    "Fix Payment & Logistics Errors",
+                    "Safe Hosting & Data Migration",
+                    "Fix Display & API Errors",
+                    "SSL Setup & Plugin Fix"
+                ]
+            },
+            "infrastructure": {
+                "title": "Digital Infrastructure",
+                "features": [
+                    "Domain & Hosting Provider",
+                    "Reliable Business Email",
+                    "High-speed VPS & Proxy",
+                    "Security & Data Backup",
+                    "24/7 Technical Support"
+                ]
+            },
+            "maintenance": {
+                "title": "Web Maintenance & Care",
+                "features": [
+                    "Regular Check & Fix",
+                    "Automatic Data Backup",
+                    "Security Vulnerability Patching",
+                    "Database & Speed Optimization",
+                    "Minor Content Updates Support"
+                ]
+            },
+            "appDesign": {
+                "title": "App Design",
+                "features": [
+                    "Digitize Business Processes",
+                    "CRM, HRM, POS Integration",
+                    "Realtime Management & Reports",
+                    "Internal Data Security",
+                    "Custom App Development"
+                ]
+            },
+            "seoMarketing": {
+                "title": "SEO & Digital Marketing",
+                "features": [
+                    "Sustainable Comprehensive SEO",
+                    "Website Audit & Standardization",
+                    "Organic Traffic Growth",
+                    "Conversion Rate Optimization",
+                    "Brand Coverage Expansion"
+                ]
+            },
+            "crm": {
+                "title": "Management Software (CRM/HRM)",
+                "features": [
+                    "Customer & Sales Management",
+                    "Automated Attendance & Payroll",
+                    "Inventory & Order Control",
+                    "Detailed Realtime Reports",
+                    "Multi-level Security Access"
+                ]
+            },
+            "customApp": {
+                "title": "Custom App Development",
+                "features": [
+                    "Business Process Analysis",
+                    "Specialized Dashboard Design",
+                    "Complex Data Flow Processing",
+                    "Third-party API Integration",
+                    "Original Source Code Delivery"
+                ]
+            }
+        }
+    },
+    "projects": {
+        "subtitle": "PROJECTS",
+        "title": "Featured Projects",
+        "viewAll": "View All Projects",
+        "categories": {
+            "selling": "E-commerce",
+            "intro": "Corporate",
+            "interior": "Interior"
+        }
+    },
+    "footer": {
+        "companyName": "NEMARK MEDIA & TECHNOLOGY JOINT STOCK COMPANY",
+        "taxId": "Tax ID: 0111278699",
+        "addressFull": "Address: No. 19, Road 452, Linh Son Village, Ha Bang Commune, Hanoi, Vietnam",
+        "phone": "0914659183",
+        "email": "support@nemarkdigital.com",
+        "services": "Services",
+        "infoTitle": "INFORMATION",
+        "info": {
+            "about": "About Nemark",
+            "experts": "Expert Team",
+            "partners": "Partners & Clients",
+            "careers": "Careers",
+            "cooperation": "Cooperation"
+        },
+        "supportTitle": "SUPPORT",
+        "support": {
+            "privacy": "Privacy Policy",
+            "payment": "Payment & Refund Policy",
+            "warranty": "Warranty & Maintenance Policy",
+            "delivery": "Product Delivery Process",
+            "complaints": "Complaint & Incident Handling",
+            "invoice": "VAT Invoice Guide",
+            "feedback": "Service Quality Feedback"
+        },
+        "serviceLinks": {
+            "websiteDesign": "Website Design",
+            "appDesign": "App Design",
+            "upgradeOptimize": "Website Upgrade & Optimization",
+            "maintenance": "Website Maintenance & Operation",
+            "speedSecurity": "Website Speed & Security",
+            "apiIntegration": "Payment, API & CRM Integration",
+            "seo": "Comprehensive SEO",
+            "domainHosting": "Domain & Hosting",
+            "businessEmail": "Business Email",
+            "vps": "VPS (Virtual Private Server)",
+            "proxy": "Proxy / IP Proxy"
+        },
+        "connectTitle": "Connect With Us",
+        "officeAddress": "Office Address",
+        "copyright": "© 2024 Nemark Network. All rights reserved.",
+        "consultNow": "Get a Quote"
+    },
+    "mauWebsite": {
+        "heroTitle": "Website Template",
+        "heroTitleHighlight": "Collection",
+        "heroDescription": "Explore 100+ beautiful, modern and professional website templates. All optimized for SEO and responsive across all devices.",
+        "updating": "Continuously updated",
+        "rating": "Rated 4.8/5",
+        "searchPlaceholder": "Search website templates...",
+        "templates": "templates",
+        "noResults": "No results found",
+        "noResultsDesc": "Try searching with different keywords or select another category",
+        "contactPrice": "Contact Us",
+        "categories": {
+            "all": "All",
+            "fashion": "Fashion",
+            "selling": "E-commerce",
+            "cosmetics": "Cosmetics",
+            "interior": "Interior",
+            "realEstate": "Real Estate",
+            "education": "Education"
+        },
+        "websiteTitles": {
+            "w1": "Premium Cosmetics Website",
+            "w2": "Premium Jewelry Website",
+            "w3": "Sports Ball Sales Website",
+            "w4": "Smart Door Lock Website",
+            "w5": "Coffee Machine Website",
+            "w6": "Women's Fashion Website"
+        }
+    },
+    "common": {
+        "learnMore": "Learn More",
+        "contactUs": "Contact Us",
+        "getStarted": "Get Started",
+        "viewMore": "View More",
+        "close": "Close",
+        "send": "Send",
+        "language": "Language"
+    }
+}
