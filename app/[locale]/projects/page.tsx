@@ -29,7 +29,7 @@ const projects: Project[] = [
         client: 'FashionHub Vietnam',
         year: '2024',
         description: 'Thiết kế và phát triển nền tảng thương mại điện tử toàn diện với hơn 10,000 sản phẩm thời trang.',
-        image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80',
+        image: '/images/projects/project-1.png',
         technologies: ['Next.js', 'Node.js', 'MongoDB', 'Stripe Payment'],
         results: [
             'Tăng 250% doanh số trực tuyến',
@@ -44,7 +44,7 @@ const projects: Project[] = [
         client: 'Bệnh viện Đa khoa MediCare',
         year: '2024',
         description: 'Phát triển hệ thống quản lý bệnh nhân, lịch hẹn và hồ sơ y tế điện tử.',
-        image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80',
+        image: '/images/projects/project-2.png',
         technologies: ['React', 'Laravel', 'MySQL', 'AWS'],
         results: [
             'Quản lý 50,000+ bệnh nhân',
@@ -59,7 +59,7 @@ const projects: Project[] = [
         client: 'FastFood Delivery',
         year: '2023',
         description: 'Ứng dụng di động đặt đồ ăn với tính năng theo dõi shipper real-time.',
-        image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80',
+        image: '/images/projects/project-3.png',
         technologies: ['React Native', 'Firebase', 'Google Maps API'],
         results: [
             '100,000+ lượt tải',
@@ -74,7 +74,7 @@ const projects: Project[] = [
         client: 'EduTech Academy',
         year: '2023',
         description: 'Nền tảng học trực tuyến với video streaming và quản lý khóa học.',
-        image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80',
+        image: '/images/projects/project-4.png',
         technologies: ['Next.js', 'Vimeo API', 'PostgreSQL'],
         results: [
             '5,000+ học viên đăng ký',
@@ -89,7 +89,7 @@ const projects: Project[] = [
         client: 'TechCorp Solutions',
         year: '2024',
         description: 'Hệ thống CRM tùy chỉnh quản lý khách hàng và quy trình bán hàng.',
-        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80',
+        image: '/images/projects/project-5.png',
         technologies: ['Vue.js', 'Django', 'Redis', 'Docker'],
         results: [
             'Quản lý 10,000+ khách hàng',
@@ -104,7 +104,7 @@ const projects: Project[] = [
         client: 'RealEstate Pro',
         year: '2023',
         description: 'Portal bất động sản với tìm kiếm thông minh và tour ảo 360°.',
-        image: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80',
+        image: '/images/projects/project-6.png',
         technologies: ['Next.js', 'Mapbox', 'Matterport', 'Elasticsearch'],
         results: [
             '50,000+ tin đăng',

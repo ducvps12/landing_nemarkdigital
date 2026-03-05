@@ -63,11 +63,13 @@ export default function WhyNemarkSection() {
                     <div className="relative" data-aos="fade-left">
                         <div className="rounded-3xl overflow-hidden shadow-2xl h-full">
                             <Image
-                                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80"
+                                src="/banner/digital-why-nemark.png"
                                 alt="Why Choose Nemark"
                                 width={600}
                                 height={400}
                                 className="w-full h-full object-cover"
+                                quality={100}
+                                unoptimized
                             />
                         </div>
                         {/* Decorative element */}

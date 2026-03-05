@@ -10,11 +10,13 @@ export default function HeroSection({ onOpenContactModal }: HeroSectionProps) {
             {/* Background Image */}
             <div className="absolute inset-0 z-0">
                 <Image
-                    src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1920&q=80"
+                    src="/banner/branding-hero.png"
                     alt="Digital Branding Background"
                     fill
                     className="object-cover"
                     priority
+                    quality={100}
+                    unoptimized
                 />
                 {/* Dark overlay for better text readability */}
                 <div className="absolute inset-0 bg-black/50"></div>

@@ -90,10 +90,11 @@ export default function BenefitsSection() {
                     <div className="relative h-full group" data-aos="fade-left">
                         <div className="sticky top-24 rounded-2xl overflow-hidden shadow-xl h-full min-h-[600px]">
                             <Image
-                                src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80"
+                                src="/banner/branding-process.png"
                                 alt="Digital Branding Process"
                                 fill
                                 className="object-cover transition-transform duration-300 group-hover:scale-105"
+                                unoptimized
                             />
                         </div>
                     </div>

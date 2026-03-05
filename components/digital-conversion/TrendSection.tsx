@@ -9,10 +9,13 @@ export default function TrendSection() {
                     <div className="relative" data-aos="fade-right">
                         <div className="relative z-10 aspect-square w-full">
                             <Image
-                                src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&q=80"
+                                src="/banner/digital-trend.png"
                                 alt="Digital Transformation"
                                 fill
                                 className="rounded-2xl object-cover"
+                                quality={100}
+                                sizes="50vw"
+                                unoptimized
                             />
                         </div>
                     </div>

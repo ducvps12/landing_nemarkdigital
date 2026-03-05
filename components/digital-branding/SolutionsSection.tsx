@@ -50,11 +50,12 @@ export default function SolutionsSection() {
                         {/* Image */}
                         <div className="relative rounded-2xl overflow-hidden shadow-xl group">
                             <Image
-                                src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&q=80"
+                                src="/banner/branding-solutions.png"
                                 alt="Digital Solutions"
                                 width={600}
                                 height={400}
                                 className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
+                                unoptimized
                             />
                         </div>
                     </div>

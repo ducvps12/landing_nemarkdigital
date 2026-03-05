@@ -102,8 +102,8 @@ export default function Header({ onOpenContactModal }: HeaderProps) {
                                             <li><Link href="/services/business-email" className="block text-sm text-slate-300 hover:text-primary hover:underline">{t('servicesMenu.businessEmail')}</Link></li>
                                             <li><Link href="/services/vps" className="block text-sm text-slate-300 hover:text-primary hover:underline">{t('servicesMenu.vps')}</Link></li>
                                             <li><Link href="/services/proxy" className="block text-sm text-slate-300 hover:text-primary hover:underline">{t('servicesMenu.proxy')}</Link></li>
-                                            <li><Link href="#" className="block text-sm text-slate-300 hover:text-primary hover:underline">{t('servicesMenu.infraManagement')}</Link></li>
-                                            <li><Link href="#" className="block text-sm text-slate-300 hover:text-primary hover:underline">{t('servicesMenu.systemSecurity')}</Link></li>
+                                            <li><Link href="/services/infra-management" className="block text-sm text-slate-300 hover:text-primary hover:underline">{t('servicesMenu.infraManagement')}</Link></li>
+                                            <li><Link href="/services/system-security" className="block text-sm text-slate-300 hover:text-primary hover:underline">{t('servicesMenu.systemSecurity')}</Link></li>
                                         </ul>
                                     </div>
                                 </div>
@@ -205,6 +205,8 @@ export default function Header({ onOpenContactModal }: HeaderProps) {
                                         <Link href="/services/business-email" className="block text-sm text-slate-500 py-2" onClick={() => setMobileMenuOpen(false)}>{t('servicesMenu.businessEmail')}</Link>
                                         <Link href="/services/vps" className="block text-sm text-slate-500 py-2" onClick={() => setMobileMenuOpen(false)}>{t('servicesMenu.vps')}</Link>
                                         <Link href="/services/proxy" className="block text-sm text-slate-500 py-2" onClick={() => setMobileMenuOpen(false)}>{t('servicesMenu.proxy')}</Link>
+                                        <Link href="/services/infra-management" className="block text-sm text-slate-500 py-2" onClick={() => setMobileMenuOpen(false)}>{t('servicesMenu.infraManagement')}</Link>
+                                        <Link href="/services/system-security" className="block text-sm text-slate-500 py-2" onClick={() => setMobileMenuOpen(false)}>{t('servicesMenu.systemSecurity')}</Link>
                                     </div>
                                 )}
                             </div>

@@ -23,94 +23,71 @@ interface JobPosition {
 const jobPositions: JobPosition[] = [
     {
         id: 1,
-        title: 'Senior Full-stack Developer',
-        department: 'Phát triển sản phẩm',
+        title: 'Nhân Viên Kinh Doanh (Sale)',
+        department: 'Kinh doanh',
         location: 'Hà Nội',
         type: 'Full-time',
-        salary: '25-40 triệu',
-        description: 'Chúng tôi đang tìm kiếm Senior Full-stack Developer có kinh nghiệm để tham gia phát triển các dự án web và app quy mô lớn.',
+        salary: '8-15 triệu + Hoa hồng',
+        description: 'Tìm kiếm nhân viên kinh doanh năng động, chủ động tìm kiếm khách hàng, tư vấn dịch vụ thiết kế website, app, giải pháp công nghệ cho doanh nghiệp. Thu nhập không giới hạn theo năng lực.',
         requirements: [
-            '3+ năm kinh nghiệm với React, Next.js, Node.js',
-            'Thành thạo TypeScript, RESTful API, GraphQL',
-            'Kinh nghiệm với Database (PostgreSQL, MongoDB)',
-            'Hiểu biết về CI/CD, Docker, AWS/GCP',
-            'Kỹ năng làm việc nhóm và giao tiếp tốt'
+            'Không yêu cầu kinh nghiệm, ưu tiên có kinh nghiệm sale B2B',
+            'Kỹ năng giao tiếp, thuyết phục tốt',
+            'Chủ động, chịu áp lực KPI',
+            'Sử dụng thành thạo mạng xã hội (Facebook, Zalo, LinkedIn)',
+            'Có laptop/điện thoại cá nhân để làm việc'
         ],
         benefits: [
-            'Lương cạnh tranh + thưởng theo dự án',
-            'Review lương 2 lần/năm',
-            'Bảo hiểm sức khỏe cao cấp',
-            'Làm việc hybrid (3 ngày/tuần tại văn phòng)',
-            'Đào tạo và phát triển kỹ năng'
+            'Lương cứng + hoa hồng hấp dẫn (5-15% giá trị hợp đồng)',
+            'Không giới hạn thu nhập, top sale nhận thưởng nóng',
+            'Đào tạo sản phẩm và kỹ năng bán hàng miễn phí',
+            'Làm việc linh hoạt, có thể remote',
+            'Cơ hội lên trưởng nhóm kinh doanh nhanh'
         ]
     },
     {
         id: 2,
-        title: 'UI/UX Designer',
-        department: 'Thiết kế',
-        location: 'Hà Nội / Remote',
-        type: 'Full-time',
-        salary: '15-25 triệu',
-        description: 'Tìm kiếm UI/UX Designer sáng tạo để thiết kế giao diện website và mobile app đẹp mắt, tối ưu trải nghiệm người dùng.',
+        title: 'Lập Trình Viên Java Game (NRO / Game Mobile)',
+        department: 'Phát triển Game',
+        location: 'Remote',
+        type: 'Full-time / Part-time',
+        salary: '10-25 triệu',
+        description: 'Tuyển lập trình viên Java có kinh nghiệm phát triển game mobile dạng NRO (Ngọc Rồng Online), game 2D server-client. Tham gia xây dựng, vận hành và phát triển tính năng cho các dự án game.',
         requirements: [
-            '2+ năm kinh nghiệm thiết kế UI/UX',
-            'Thành thạo Figma, Adobe XD, Photoshop',
-            'Hiểu biết về Design System, Responsive Design',
-            'Có portfolio ấn tượng về web/app design',
-            'Tư duy sáng tạo và cập nhật xu hướng'
+            'Thành thạo Java SE/Java Core, lập trình hướng đối tượng (OOP)',
+            'Có kinh nghiệm hoặc hiểu biết về cấu trúc game NRO, game mobile 2D',
+            'Biết làm việc với Socket, đa luồng (Thread), xử lý dữ liệu nhân vật',
+            'Kinh nghiệm với MySQL hoặc các hệ quản trị CSDL',
+            'Ưu tiên: Từng mod/dev private server NRO hoặc game tương tự'
         ],
         benefits: [
-            'Môi trường sáng tạo, năng động',
-            'Trang thiết bị làm việc hiện đại',
-            'Flexible working time',
-            'Team building định kỳ',
-            'Cơ hội thăng tiến rõ ràng'
+            'Làm việc remote 100%, giờ giấc linh hoạt',
+            'Thưởng theo sản phẩm và tính năng hoàn thành',
+            'Được tiếp cận source code và hệ thống game thực tế',
+            'Môi trường làm việc thoải mái, ít bureaucracy',
+            'Cơ hội cùng phát triển dự án game dài hạn'
         ]
     },
     {
         id: 3,
-        title: 'Digital Marketing Executive',
-        department: 'Marketing',
-        location: 'Hà Nội',
-        type: 'Full-time',
-        salary: '12-18 triệu',
-        description: 'Chúng tôi cần Digital Marketing Executive để triển khai các chiến dịch marketing online, SEO, và quản lý social media.',
+        title: 'Fresher / Thực Tập Sinh IT',
+        department: 'Đào tạo & Phát triển',
+        location: 'Hà Nội / Remote',
+        type: 'Full-time / Thực tập',
+        salary: '3-8 triệu',
+        description: 'Chào đón các bạn sinh viên IT, fresher mới ra trường muốn học hỏi thực tế. Bạn sẽ được đào tạo trực tiếp, tham gia dự án thật và phát triển kỹ năng nhanh chóng. Nemark tìm người chịu khó, ham học — không cần giỏi sẵn.',
         requirements: [
-            '1-2 năm kinh nghiệm Digital Marketing',
-            'Kinh nghiệm với Google Ads, Facebook Ads',
-            'Hiểu biết về SEO, Content Marketing',
-            'Kỹ năng phân tích dữ liệu (Google Analytics)',
-            'Khả năng viết content tiếng Việt tốt'
+            'Sinh viên năm cuối hoặc mới tốt nghiệp ngành CNTT, KHMT hoặc liên quan',
+            'Biết cơ bản HTML, CSS, JavaScript hoặc Java, PHP (tùy vị trí)',
+            'Ham học hỏi, chịu khó, không ngại làm việc nhiều',
+            'Có máy tính cá nhân để làm việc',
+            'Ưu tiên: Có project cá nhân hoặc từng làm freelance'
         ],
         benefits: [
-            'Lương thỏa thuận theo năng lực',
-            'Thưởng KPI hàng tháng',
-            'Đào tạo chuyên sâu về Marketing',
-            'Du lịch công ty hàng năm',
-            'Môi trường trẻ trung, năng động'
-        ]
-    },
-    {
-        id: 4,
-        title: 'Business Analyst',
-        department: 'Tư vấn giải pháp',
-        location: 'Hà Nội',
-        type: 'Full-time',
-        salary: '18-28 triệu',
-        description: 'Tìm kiếm Business Analyst để phân tích yêu cầu khách hàng, tư vấn giải pháp công nghệ phù hợp cho doanh nghiệp.',
-        requirements: [
-            '2+ năm kinh nghiệm BA trong lĩnh vực IT',
-            'Kỹ năng phân tích, tư duy logic tốt',
-            'Hiểu biết về quy trình phát triển phần mềm',
-            'Kỹ năng giao tiếp và thuyết trình',
-            'Tiếng Anh giao tiếp tốt là lợi thế'
-        ],
-        benefits: [
-            'Lương cạnh tranh + bonus dự án',
-            'Làm việc với khách hàng lớn',
-            'Cơ hội phát triển chuyên môn',
-            'Chế độ đãi ngộ hấp dẫn',
-            'Văn hóa làm việc chuyên nghiệp'
+            'Được mentor 1-1, đào tạo thực chiến qua dự án thật',
+            'Trợ cấp thực tập + thưởng nếu hoàn thành tốt',
+            'Cơ hội trở thành nhân viên chính thức sau 2-3 tháng',
+            'Làm việc linh hoạt, phù hợp sinh viên',
+            'Tích lũy kinh nghiệm thực tế cho CV'
         ]
     }
 ]

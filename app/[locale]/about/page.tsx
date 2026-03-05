@@ -7,14 +7,14 @@ import ContactModal from '@/components/common/modal/ContactModal'
 import AOS from 'aos'
 
 // About page sections
-import HeroBanner from '@/app/about/components/HeroBanner'
-import Introduction from '@/app/about/components/Introduction'
-import VisionMission from '@/app/about/components/VisionMission'
-import CoreValues from '@/app/about/components/CoreValues'
-import LeadershipTeam from '@/app/about/components/LeadershipTeam'
-import CultureBanner from '@/app/about/components/CultureBanner'
-import Testimonials from '@/app/about/components/Testimonials'
-import NewsSection from '@/app/about/components/NewsSection'
+import HeroBanner from './components/HeroBanner'
+import Introduction from './components/Introduction'
+import VisionMission from './components/VisionMission'
+import CoreValues from './components/CoreValues'
+import LeadershipTeam from './components/LeadershipTeam'
+import CultureBanner from './components/CultureBanner'
+import Testimonials from './components/Testimonials'
+import NewsSection from './components/NewsSection'
 
 export default function AboutPage() {
     const [isContactModalOpen, setIsContactModalOpen] = useState(false)

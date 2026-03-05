@@ -136,8 +136,33 @@ export default function Footer() {
                         </div>
                     </div>
 
+                    {/* Bộ Công Thương Badge */}
+                    <div className="border-t border-slate-800 mt-12 pt-8 flex justify-center">
+                        <a
+                            href="http://online.gov.vn/Home/WebDetails/118498"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-3 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg px-5 py-3 transition-colors group"
+                        >
+                            <img
+                                src="/images/bocongthuong.png"
+                                alt="Đã thông báo Bộ Công Thương"
+                                className="h-10 w-auto"
+                                onError={(e) => {
+                                    // Fallback if image doesn't exist - show icon instead
+                                    const target = e.target as HTMLImageElement;
+                                    target.style.display = 'none';
+                                }}
+                            />
+                            <div className="text-left">
+                                <p className="text-xs text-slate-400">Website đã thông báo với</p>
+                                <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors">BỘ CÔNG THƯƠNG</p>
+                            </div>
+                        </a>
+                    </div>
+
                     {/* Copyright */}
-                    <div className="border-t border-slate-800 mt-12 pt-8 text-center text-sm text-slate-500">
+                    <div className="mt-6 text-center text-sm text-slate-500">
                         <p>{t('copyright')}</p>
                     </div>
                 </div>

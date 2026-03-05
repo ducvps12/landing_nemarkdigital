@@ -8,10 +8,10 @@ export default function GrowthBanner() {
             </div>
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center" data-aos="fade-up">
-                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-4">
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
                     Chốt đơn hiệu quả - Tăng trưởng dài hạn
                 </h2>
-                <p className="text-lg md:text-xl text-primary/90 max-w-3xl mx-auto">
+                <p className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto">
                     Thương hiệu mạnh là nền tảng cho sự phát triển bền vững
                 </p>
             </div>
