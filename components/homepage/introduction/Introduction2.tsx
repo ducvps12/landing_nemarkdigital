@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 
 export default function Introduction2() {
@@ -67,11 +68,13 @@ export default function Introduction2() {
                             data-aos-delay={index * 80}
                         >
                             {/* Background Image */}
-                            <img
+                            <Image
                                 src={card.image}
                                 alt={card.title}
-                                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                                loading="lazy"
+                                fill
+                                quality={90}
+                                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                                className="object-cover transition-transform duration-700 group-hover:scale-110"
                             />
 
                             {/* Gradient Overlay */}
@@ -100,11 +103,13 @@ export default function Introduction2() {
                             data-aos-delay={index * 80}
                         >
                             {/* Background Image */}
-                            <img
+                            <Image
                                 src={card.image}
                                 alt={card.title}
-                                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                                loading="lazy"
+                                fill
+                                quality={90}
+                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                                className="object-cover transition-transform duration-700 group-hover:scale-110"
                             />
 
                             {/* Gradient Overlay */}

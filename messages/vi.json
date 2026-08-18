@@ -16,7 +16,7 @@
             "appDesign": "Thiết kế App",
             "websiteSolutions": "Giải pháp Website & Hệ thống",
             "upgradeOptimize": "Nâng cấp & tối ưu website",
-            "maintenance": "Bảo trì – vận hành website",
+            "maintenance": "Bảo trì - vận hành website",
             "speedSecurity": "Tăng tốc & bảo mật website",
             "apiIntegration": "Tích hợp thanh toán, API, CRM",
             "seoMarketing": "Dịch vụ SEO & Marketing số",
@@ -27,8 +27,8 @@
             "businessEmail": "Email doanh nghiệp",
             "vps": "VPS (Virtual Private Server)",
             "proxy": "Proxy / IP Proxy",
-            "infraManagement": "Quản lý – vận hành hạ tầng",
-            "systemSecurity": "Cấu hình – bảo mật hệ thống"
+            "infraManagement": "Quản lý - vận hành hạ tầng",
+            "systemSecurity": "Cấu hình - bảo mật hệ thống"
         },
         "solutionsMenu": {
             "sme": "Giải pháp cho doanh nghiệp nhỏ & SME",
@@ -73,8 +73,8 @@
             "systems": "Hệ thống",
             "satisfaction": "Hài lòng"
         },
-        "text1": "<strong>Nemark</strong> thấu hiểu rằng đằng sau mỗi thương hiệu là một khát vọng vươn xa. Với vai trò là <strong>người đồng hành chiến lược</strong>, chúng tôi mang đến hệ sinh thái <strong>giải pháp toàn diện</strong> để vẽ lại bản đồ tăng trưởng của bạn trên môi trường số – nơi mọi cơ hội kinh doanh đều được nắm bắt và hiện thực hóa một cách trọn vẹn.",
-        "text2": "<strong>Nemark</strong> tự hào là điểm tựa tin cậy của hơn 16.000+ Khách hàng trong suốt hành trình 6 năm định vị và nâng tầm thương hiệu. Với năng lực triển khai 860+ Website/App cùng 500+ hệ thống máy chủ vận hành ổn định, <strong>Nemark</strong> mang đến sự an tâm cho doanh nghiệp – điều đã được khẳng định qua niềm tin và sự hài lòng trọn vẹn của 98% đối tác đã đồng hành."
+        "text1": "<strong>Nemark</strong> thấu hiểu rằng đằng sau mỗi thương hiệu là một khát vọng vươn xa. Với vai trò là <strong>người đồng hành chiến lược</strong>, chúng tôi mang đến hệ sinh thái <strong>giải pháp toàn diện</strong> để vẽ lại bản đồ tăng trưởng của bạn trên môi trường số - nơi mọi cơ hội kinh doanh đều được nắm bắt và hiện thực hóa một cách trọn vẹn.",
+        "text2": "<strong>Nemark</strong> tự hào là điểm tựa tin cậy của hơn 16.000+ Khách hàng trong suốt hành trình 6 năm định vị và nâng tầm thương hiệu. Với năng lực triển khai 860+ Website/App cùng 500+ hệ thống máy chủ vận hành ổn định, <strong>Nemark</strong> mang đến sự an tâm cho doanh nghiệp - điều đã được khẳng định qua niềm tin và sự hài lòng trọn vẹn của 98% đối tác đã đồng hành."
     },
     "intro2": {
         "row1": {
@@ -213,7 +213,7 @@
         "successMessage": "Gửi yêu cầu thành công! Chúng tôi sẽ liên hệ với bạn sớm nhất.",
         "errorMessage": "Có lỗi xảy ra. Vui lòng thử lại sau.",
         "responseNote": "Chúng tôi sẽ phản hồi trong vòng <strong>15 phút</strong>",
-        "bottomText": "NEMARK – Kiến tạo giải pháp Website toàn diện & Tăng trưởng bền vững",
+        "bottomText": "NEMARK - Kiến tạo giải pháp Website toàn diện & Tăng trưởng bền vững",
         "services": {
             "s1": "Thiết kế Website",
             "s2": "Thiết kế App",
@@ -326,7 +326,7 @@
         "companyName": "CÔNG TY TNHH TRUYỀN THÔNG GIẢI PHÁP SỐ NEMARK",
         "taxId": "MST: 0111278699",
         "addressFull": "Địa chỉ: Số nhà 19, Đường 452, Thôn Linh Sơn, Xã Hạ Bằng, Thành phố Hà Nội, Việt Nam",
-        "phone": "0914659183",
+        "phone": "0566229321",
         "email": "support@nemarkdigital.com",
         "services": "Dịch vụ",
         "infoTitle": "THÔNG TIN",
@@ -351,7 +351,7 @@
             "websiteDesign": "Thiết kế Website",
             "appDesign": "Thiết kế App",
             "upgradeOptimize": "Nâng cấp & tối ưu website",
-            "maintenance": "Bảo trì – vận hành website",
+            "maintenance": "Bảo trì - vận hành website",
             "speedSecurity": "Tăng tốc & bảo mật website",
             "apiIntegration": "Tích hợp thanh toán, API, CRM",
             "seo": "SEO tổng thể website",
@@ -402,5 +402,31 @@
         "close": "Đóng",
         "send": "Gửi",
         "language": "Ngôn ngữ"
+    },
+    "contactModal": {
+        "title": "Liên hệ tư vấn",
+        "subtitle": "Chúng tôi sẽ phản hồi trong vòng 15 phút",
+        "nameLabel": "Họ và tên",
+        "namePlaceholder": "Nhập họ và tên của bạn",
+        "emailLabel": "Email",
+        "phoneLabel": "Số điện thoại",
+        "serviceLabel": "Dịch vụ quan tâm",
+        "servicePlaceholder": "Chọn dịch vụ",
+        "messageLabel": "Nội dung chi tiết",
+        "messagePlaceholder": "Mô tả chi tiết về yêu cầu của bạn...",
+        "submitting": "Đang gửi...",
+        "submitButton": "Gửi yêu cầu",
+        "close": "Đóng",
+        "successMessage": "Gửi yêu cầu thành công! Chúng tôi sẽ liên hệ với bạn sớm nhất.",
+        "errorMessage": "Có lỗi xảy ra. Vui lòng thử lại sau.",
+        "services": {
+            "s1": "Thiết kế Website",
+            "s2": "Thiết kế App",
+            "s3": "SEO & Marketing",
+            "s4": "Giải pháp Startup",
+            "s5": "Hạ tầng & Tài khoản số",
+            "s6": "Bảo trì & Nâng cấp",
+            "s7": "Khác"
+        }
     }
 }

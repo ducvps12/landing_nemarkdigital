@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import toast from 'react-hot-toast'
+import { useTranslations } from 'next-intl'
 
 interface CTAWithFormProps {
     title?: string
@@ -9,9 +10,10 @@ interface CTAWithFormProps {
 }
 
 export default function CTAWithForm({
-    title = "Hãy Để Nemark Đồng Hành Cùng Bạn",
-    subtitle = "Liên hệ ngay để được tư vấn miễn phí và nhận báo giá chi tiết"
+    title,
+    subtitle
 }: CTAWithFormProps) {
+    const t = useTranslations('cta')
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -21,15 +23,7 @@ export default function CTAWithForm({
     })
     const [isSubmitting, setIsSubmitting] = useState(false)
 
-    const services = [
-        'Thiết kế Website',
-        'Thiết kế App',
-        'SEO & Marketing',
-        'Giải pháp Startup',
-        'Hạ tầng & Tài khoản số',
-        'Bảo trì & Nâng cấp',
-        'Khác'
-    ]
+    const serviceKeys = ['s1', 's2', 's3', 's4', 's5', 's6', 's7'] as const
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
         setFormData(prev => ({
@@ -54,7 +48,7 @@ export default function CTAWithForm({
             const result = await response.json()
 
             if (response.ok) {
-                toast.success(result.message || 'Gửi yêu cầu thành công! Chúng tôi sẽ liên hệ với bạn sớm nhất.')
+                toast.success(result.message || t('successMessage'))
 
                 // Reset form after success
                 setFormData({
@@ -65,11 +59,10 @@ export default function CTAWithForm({
                     message: ''
                 })
             } else {
-                toast.error(result.error || 'Có lỗi xảy ra. Vui lòng thử lại sau.')
+                toast.error(result.error || t('errorMessage'))
             }
         } catch (error) {
-            console.error('Submission error:', error)
-            toast.error('Có lỗi xảy ra. Vui lòng thử lại sau.')
+            toast.error(t('errorMessage'))
         } finally {
             setIsSubmitting(false)
         }
@@ -87,10 +80,10 @@ export default function CTAWithForm({
                 {/* Header */}
                 <div className="text-center mb-12" data-aos="fade-up">
                     <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-primary-dark mb-4">
-                        {title}
+                        {title || t('title')}
                     </h2>
                     <p className="text-primary-dark/80 text-base md:text-lg max-w-2xl mx-auto">
-                        {subtitle}
+                        {subtitle || t('subtitle')}
                     </p>
                 </div>
 
@@ -100,8 +93,8 @@ export default function CTAWithForm({
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                             {/* Name */}
                             <div>
-                                <label htmlFor="name" className="block text-sm font-semibold text-slate-700 mb-2">
-                                    Họ và tên <span className="text-red-500">*</span>
+                                <label htmlFor="cta-name" className="block text-sm font-semibold text-slate-700 mb-2">
+                                    {t('nameLabel')} <span className="text-red-500">*</span>
                                 </label>
                                 <div className="relative">
                                     <span className="absolute left-3 top-1/2 -translate-y-1/2 material-icons-outlined text-slate-400 text-xl">
@@ -109,21 +102,21 @@ export default function CTAWithForm({
                                     </span>
                                     <input
                                         type="text"
-                                        id="name"
+                                        id="cta-name"
                                         name="name"
                                         value={formData.name}
                                         onChange={handleChange}
                                         required
                                         className="w-full pl-11 pr-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
-                                        placeholder="Nhập họ và tên của bạn"
+                                        placeholder={t('namePlaceholder')}
                                     />
                                 </div>
                             </div>
 
                             {/* Email */}
                             <div>
-                                <label htmlFor="email" className="block text-sm font-semibold text-slate-700 mb-2">
-                                    Email <span className="text-red-500">*</span>
+                                <label htmlFor="cta-email" className="block text-sm font-semibold text-slate-700 mb-2">
+                                    {t('emailLabel')} <span className="text-red-500">*</span>
                                 </label>
                                 <div className="relative">
                                     <span className="absolute left-3 top-1/2 -translate-y-1/2 material-icons-outlined text-slate-400 text-xl">
@@ -131,7 +124,7 @@ export default function CTAWithForm({
                                     </span>
                                     <input
                                         type="email"
-                                        id="email"
+                                        id="cta-email"
                                         name="email"
                                         value={formData.email}
                                         onChange={handleChange}
@@ -144,8 +137,8 @@ export default function CTAWithForm({
 
                             {/* Phone */}
                             <div>
-                                <label htmlFor="phone" className="block text-sm font-semibold text-slate-700 mb-2">
-                                    Số điện thoại <span className="text-red-500">*</span>
+                                <label htmlFor="cta-phone" className="block text-sm font-semibold text-slate-700 mb-2">
+                                    {t('phoneLabel')} <span className="text-red-500">*</span>
                                 </label>
                                 <div className="relative">
                                     <span className="absolute left-3 top-1/2 -translate-y-1/2 material-icons-outlined text-slate-400 text-xl">
@@ -153,7 +146,7 @@ export default function CTAWithForm({
                                     </span>
                                     <input
                                         type="tel"
-                                        id="phone"
+                                        id="cta-phone"
                                         name="phone"
                                         value={formData.phone}
                                         onChange={handleChange}
@@ -167,24 +160,24 @@ export default function CTAWithForm({
 
                             {/* Service */}
                             <div>
-                                <label htmlFor="service" className="block text-sm font-semibold text-slate-700 mb-2">
-                                    Dịch vụ quan tâm <span className="text-red-500">*</span>
+                                <label htmlFor="cta-service" className="block text-sm font-semibold text-slate-700 mb-2">
+                                    {t('serviceLabel')} <span className="text-red-500">*</span>
                                 </label>
                                 <div className="relative">
                                     <span className="absolute left-3 top-1/2 -translate-y-1/2 material-icons-outlined text-slate-400 text-xl">
                                         category
                                     </span>
                                     <select
-                                        id="service"
+                                        id="cta-service"
                                         name="service"
                                         value={formData.service}
                                         onChange={handleChange}
                                         required
                                         className="w-full pl-11 pr-10 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all appearance-none bg-white cursor-pointer"
                                     >
-                                        <option value="">Chọn dịch vụ</option>
-                                        {services.map((service, index) => (
-                                            <option key={index} value={service}>{service}</option>
+                                        <option value="">{t('servicePlaceholder')}</option>
+                                        {serviceKeys.map((key) => (
+                                            <option key={key} value={t(`services.${key}`)}>{t(`services.${key}`)}</option>
                                         ))}
                                     </select>
                                     <span className="absolute right-3 top-1/2 -translate-y-1/2 material-icons text-slate-400 pointer-events-none">
@@ -196,21 +189,21 @@ export default function CTAWithForm({
 
                         {/* Message */}
                         <div>
-                            <label htmlFor="message" className="block text-sm font-semibold text-slate-700 mb-2">
-                                Nội dung chi tiết
+                            <label htmlFor="cta-message" className="block text-sm font-semibold text-slate-700 mb-2">
+                                {t('messageLabel')}
                             </label>
                             <div className="relative">
                                 <span className="absolute left-3 top-3 material-icons-outlined text-slate-400 text-xl">
                                     message
                                 </span>
                                 <textarea
-                                    id="message"
+                                    id="cta-message"
                                     name="message"
                                     value={formData.message}
                                     onChange={handleChange}
                                     rows={4}
                                     className="w-full pl-11 pr-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all resize-none"
-                                    placeholder="Mô tả chi tiết về yêu cầu của bạn..."
+                                    placeholder={t('messagePlaceholder')}
                                 />
                             </div>
                         </div>
@@ -225,12 +218,12 @@ export default function CTAWithForm({
                                 {isSubmitting ? (
                                     <>
                                         <span className="material-icons animate-spin">refresh</span>
-                                        Đang gửi...
+                                        {t('submitting')}
                                     </>
                                 ) : (
                                     <>
                                         <span className="material-icons-outlined">send</span>
-                                        Gửi yêu cầu tư vấn
+                                        {t('submitButton')}
                                     </>
                                 )}
                             </button>
@@ -240,13 +233,15 @@ export default function CTAWithForm({
                     {/* Footer Note */}
                     <p className="text-center text-sm text-slate-600 mt-6">
                         <span className="material-icons-outlined text-green-500 text-base align-middle mr-1">verified</span>
-                        Chúng tôi sẽ phản hồi trong vòng <strong>15 phút</strong>
+                        {t.rich('responseNote', {
+                            strong: (chunks) => <strong>{chunks}</strong>,
+                        })}
                     </p>
                 </div>
 
                 {/* Bottom Text */}
                 <p className="text-center text-primary-dark text-sm mt-8 font-medium" data-aos="fade-up" data-aos-delay="200">
-                    NEMARK – Kiến tạo giải pháp Website toàn diện & Tăng trưởng bền vững
+                    {t('bottomText')}
                 </p>
             </div>
         </section>

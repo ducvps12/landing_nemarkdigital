@@ -75,7 +75,7 @@ export default function InternationalDomainTable() {
                         <strong className="text-primary">Lưu ý quan trọng:</strong> Không phải dịch vụ domain giá rẻ nào cũng đáng tin cậy và mang lại trải nghiệm tốt.
                         Tại Nemark, chúng tôi cam kết cung cấp tên miền chất lượng, đăng ký nhanh chóng và chi phí miết kiệm.
                         Nếu bạn đang tìm kiếm domain uy tín cho website cá nhân hoặc doanh nghiệp, hãy gọi hotline{' '}
-                        <strong className="text-primary">0914659183</strong> để được tư vấn chi tiết ngay hôm nay!
+                        <strong className="text-primary">0566229321</strong> để được tư vấn chi tiết ngay hôm nay!
                     </p>
                 </div>
 

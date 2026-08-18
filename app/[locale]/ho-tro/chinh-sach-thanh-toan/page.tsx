@@ -23,7 +23,7 @@ const highlights = [
 const processSteps = [
     {
         title: 'Gửi yêu cầu hoàn tiền',
-        description: 'Khách hàng gửi yêu cầu qua email support@nemarkdigital.com hoặc hotline 0914 659 183'
+        description: 'Khách hàng gửi yêu cầu qua email support@nemarkdigital.com hoặc hotline 0566 229 321'
     },
     {
         title: 'Xác nhận & đánh giá',
@@ -170,7 +170,7 @@ export default function PaymentPolicyPage() {
             <p>Mọi thắc mắc về thanh toán và hoàn tiền, vui lòng liên hệ:</p>
             <ul>
                 <li><strong>Email:</strong> support@nemarkdigital.com</li>
-                <li><strong>Hotline:</strong> 0914 659 183</li>
+                <li><strong>Hotline:</strong> 0566 229 321</li>
                 <li><strong>Zalo OA:</strong> Nemark Digital Solutions</li>
             </ul>
         </PolicyLayout>

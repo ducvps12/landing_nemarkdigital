@@ -43,7 +43,7 @@ export default function ComplaintsPage() {
             <table>
                 <thead><tr><th>Kênh</th><th>Thông tin</th><th>Thời gian</th></tr></thead>
                 <tbody>
-                    <tr><td><strong>Hotline</strong></td><td>0914 659 183</td><td>8h00 - 22h00</td></tr>
+                    <tr><td><strong>Hotline</strong></td><td>0566 229 321</td><td>8h00 - 22h00</td></tr>
                     <tr><td><strong>Email</strong></td><td>support@nemarkdigital.com</td><td>24/7</td></tr>
                     <tr><td><strong>Zalo OA</strong></td><td>Nemark Digital Solutions</td><td>8h00 - 22h00</td></tr>
                     <tr><td><strong>Trực tiếp</strong></td><td>Số 19, Đường 452, Hạ Bằng, Hà Nội</td><td>8h00 - 17h30</td></tr>

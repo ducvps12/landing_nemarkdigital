@@ -92,7 +92,7 @@ export default function VATInvoicePage() {
             <h2>6. Liên hệ kế toán</h2>
             <ul>
                 <li><strong>Email:</strong> support@nemarkdigital.com</li>
-                <li><strong>Hotline:</strong> 0914 659 183</li>
+                <li><strong>Hotline:</strong> 0566 229 321</li>
                 <li>Tiêu đề email: <strong>&quot;YC xuất HĐ VAT - [Tên công ty]&quot;</strong></li>
             </ul>
         </PolicyLayout>

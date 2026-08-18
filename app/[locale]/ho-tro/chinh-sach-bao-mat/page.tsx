@@ -123,7 +123,7 @@ export default function PrivacyPolicyPage() {
             </p>
             <ul>
                 <li><strong>Email:</strong> support@nemarkdigital.com</li>
-                <li><strong>Hotline:</strong> 0914 659 183</li>
+                <li><strong>Hotline:</strong> 0566 229 321</li>
                 <li><strong>Địa chỉ:</strong> Số nhà 19, Đường 452, Thôn Linh Sơn, Xã Hạ Bằng, Thành phố Hà Nội, Việt Nam</li>
             </ul>
 

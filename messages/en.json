@@ -213,7 +213,7 @@
         "successMessage": "Request submitted successfully! We will contact you as soon as possible.",
         "errorMessage": "An error occurred. Please try again later.",
         "responseNote": "We will respond within <strong>15 minutes</strong>",
-        "bottomText": "NEMARK – Building Comprehensive Website Solutions & Sustainable Growth",
+        "bottomText": "NEMARK - Building Comprehensive Website Solutions & Sustainable Growth",
         "services": {
             "s1": "Website Design",
             "s2": "App Design",
@@ -326,7 +326,7 @@
         "companyName": "NEMARK MEDIA & TECHNOLOGY JOINT STOCK COMPANY",
         "taxId": "Tax ID: 0111278699",
         "addressFull": "Address: No. 19, Road 452, Linh Son Village, Ha Bang Commune, Hanoi, Vietnam",
-        "phone": "0914659183",
+        "phone": "0566229321",
         "email": "support@nemarkdigital.com",
         "services": "Services",
         "infoTitle": "INFORMATION",
@@ -402,5 +402,31 @@
         "close": "Close",
         "send": "Send",
         "language": "Language"
+    },
+    "contactModal": {
+        "title": "Contact Us",
+        "subtitle": "We will respond within 15 minutes",
+        "nameLabel": "Full Name",
+        "namePlaceholder": "Enter your full name",
+        "emailLabel": "Email",
+        "phoneLabel": "Phone Number",
+        "serviceLabel": "Service of Interest",
+        "servicePlaceholder": "Select a service",
+        "messageLabel": "Detailed Description",
+        "messagePlaceholder": "Describe your requirements in detail...",
+        "submitting": "Sending...",
+        "submitButton": "Submit Request",
+        "close": "Close",
+        "successMessage": "Request submitted successfully! We will contact you as soon as possible.",
+        "errorMessage": "An error occurred. Please try again later.",
+        "services": {
+            "s1": "Website Design",
+            "s2": "App Design",
+            "s3": "SEO & Marketing",
+            "s4": "Startup Solutions",
+            "s5": "Infrastructure & Digital Accounts",
+            "s6": "Maintenance & Upgrades",
+            "s7": "Other"
+        }
     }
 }

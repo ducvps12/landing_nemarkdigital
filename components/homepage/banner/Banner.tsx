@@ -1,7 +1,8 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 
 export default function Banner() {
@@ -9,7 +10,34 @@ export default function Banner() {
     const [lightboxOpen, setLightboxOpen] = useState(false)
     const [lightboxImage, setLightboxImage] = useState('')
     const [lightboxVisible, setLightboxVisible] = useState(false)
+    const [userPaused, setUserPaused] = useState(false)
+    const touchStartX = useRef(0)
+    const touchStartY = useRef(0)
+    const pauseTimerRef = useRef<NodeJS.Timeout | null>(null)
     const t = useTranslations('banner')
+
+    // Pause auto-slide for 10s after user interaction
+    const pauseAutoSlide = useCallback(() => {
+        setUserPaused(true)
+        if (pauseTimerRef.current) clearTimeout(pauseTimerRef.current)
+        pauseTimerRef.current = setTimeout(() => setUserPaused(false), 10000)
+    }, [])
+
+    // Handle user slide change (dot click or swipe)
+    const goToSlide = useCallback((index: number) => {
+        setActiveSlide(index)
+        pauseAutoSlide()
+    }, [pauseAutoSlide])
+
+    const goNext = useCallback(() => {
+        setActiveSlide((prev) => (prev + 1) % totalSlides)
+        pauseAutoSlide()
+    }, [pauseAutoSlide])
+
+    const goPrev = useCallback(() => {
+        setActiveSlide((prev) => (prev - 1 + totalSlides) % totalSlides)
+        pauseAutoSlide()
+    }, [pauseAutoSlide])
 
     const slides = [
         {
@@ -19,7 +47,7 @@ export default function Banner() {
             badge: t('slide1.badge'),
         },
         {
-            image: '/banner/new-banner-2.jpg',
+            image: '/banner/new-banner-2.png',
             title: t('slide2.title'),
             subtitle: t('slide2.subtitle'),
             badge: t('slide2.badge'),
@@ -61,15 +89,43 @@ export default function Banner() {
         return () => window.removeEventListener('keydown', handleKeyDown)
     }, [lightboxOpen, closeLightbox])
 
-    // Auto-advance slides every 5 seconds (pause when lightbox is open)
+    // Auto-advance slides every 5 seconds (pause when lightbox is open or user interacted)
     useEffect(() => {
-        if (lightboxOpen) return
+        if (lightboxOpen || userPaused) return
         const interval = setInterval(() => {
             setActiveSlide((prev) => (prev + 1) % totalSlides)
         }, 5000)
 
         return () => clearInterval(interval)
-    }, [totalSlides, lightboxOpen])
+    }, [totalSlides, lightboxOpen, userPaused])
+
+    // Touch swipe handlers
+    const handleTouchStart = useCallback((e: React.TouchEvent) => {
+        touchStartX.current = e.touches[0].clientX
+        touchStartY.current = e.touches[0].clientY
+    }, [])
+
+    const handleTouchEnd = useCallback((e: React.TouchEvent) => {
+        const deltaX = e.changedTouches[0].clientX - touchStartX.current
+        const deltaY = e.changedTouches[0].clientY - touchStartY.current
+        // Only trigger if horizontal swipe is dominant and > 50px
+        if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+            if (deltaX < 0) {
+                // Swipe left → next
+                goNext()
+            } else {
+                // Swipe right → prev
+                goPrev()
+            }
+        }
+    }, [goNext, goPrev])
+
+    // Cleanup pause timer
+    useEffect(() => {
+        return () => {
+            if (pauseTimerRef.current) clearTimeout(pauseTimerRef.current)
+        }
+    }, [])
 
     return (
         <section
@@ -80,9 +136,11 @@ export default function Banner() {
         >
             {/* Banner Images with Fade Transition */}
             <div
-                className="relative w-full max-w-7xl mx-auto overflow-hidden rounded-lg md:rounded-xl lg:rounded-2xl shadow-2xl cursor-pointer group"
-                style={{ aspectRatio: '16 / 7', backgroundColor: '#0a1628' }}
+                className="relative w-full max-w-7xl mx-auto overflow-hidden rounded-lg md:rounded-xl lg:rounded-2xl shadow-2xl cursor-pointer group aspect-[3/4] sm:aspect-[16/9] md:aspect-[16/7]"
+                style={{ backgroundColor: '#0a1628' }}
                 onClick={() => openLightbox(slides[activeSlide].image)}
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
             >
                 {slides.map((slide, index) => (
                     <div
@@ -90,10 +148,14 @@ export default function Banner() {
                         className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${activeSlide === index ? 'opacity-100 z-[1]' : 'opacity-0 z-0'}`}
                     >
                         {/* Background Image */}
-                        <img
+                        <Image
                             src={slide.image}
                             alt={`Banner ${index + 1}`}
-                            className="w-full h-full object-cover object-center"
+                            fill
+                            quality={95}
+                            priority={index === 0}
+                            sizes="100vw"
+                            className="object-cover object-center"
                         />
 
                         {/* Dark Blue Gradient Overlay */}

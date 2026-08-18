@@ -80,7 +80,7 @@ export default function Introduction1() {
     const t = useTranslations('intro1')
 
     const statsRow1 = [
-        { value: '1,6868+', label: t('stats.customers') },
+        { value: '16,868+', label: t('stats.customers') },
         { value: '860+', label: t('stats.deployed') },
         { value: '6+', label: t('stats.experience') },
     ]
@@ -103,6 +103,9 @@ export default function Introduction1() {
                                 src="/introduct1/nemark-team-meeting.png"
                                 alt="Banner Nemark"
                                 fill
+                                quality={90}
+                                priority
+                                sizes="(max-width: 1024px) 100vw, 50vw"
                                 className="object-cover"
                             />
                         </div>
@@ -148,16 +151,26 @@ export default function Introduction1() {
                         <div className="space-y-4 mt-6">
                             {/* Text 1 */}
                             <div className="p-6">
-                                <p className="text-slate-800 leading-relaxed text-sm font-medium"
-                                    dangerouslySetInnerHTML={{ __html: t.raw('text1') as string }}
-                                />
+                                <p className="text-slate-800 leading-relaxed text-sm font-medium">
+                                    {t.rich('text1', {
+                                        strong: (chunks) => <strong>{chunks}</strong>,
+                                        b: (chunks) => <strong>{chunks}</strong>,
+                                        i: (chunks) => <em>{chunks}</em>,
+                                        br: () => <br />,
+                                    })}
+                                </p>
                             </div>
 
                             {/* Text 2 */}
                             <div className="p-6">
-                                <p className="text-slate-800 leading-relaxed text-sm font-medium"
-                                    dangerouslySetInnerHTML={{ __html: t.raw('text2') as string }}
-                                />
+                                <p className="text-slate-800 leading-relaxed text-sm font-medium">
+                                    {t.rich('text2', {
+                                        strong: (chunks) => <strong>{chunks}</strong>,
+                                        b: (chunks) => <strong>{chunks}</strong>,
+                                        i: (chunks) => <em>{chunks}</em>,
+                                        br: () => <br />,
+                                    })}
+                                </p>
                             </div>
                         </div>
                     </div>

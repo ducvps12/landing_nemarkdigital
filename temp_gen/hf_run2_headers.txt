@@ -1,0 +1,14 @@
+HTTP/1.1 422 Unprocessable Entity
+Date: Fri, 06 Mar 2026 18:46:24 GMT
+Content-Type: application/json
+Content-Length: 312
+Connection: keep-alive
+server: uvicorn
+x-proxied-host: http://10.107.159.138
+x-proxied-replica: i5vtzz2k-74jp9
+x-proxied-path: /gradio_api/run/infer
+link: <https://huggingface.co/spaces/black-forest-labs/FLUX.1-schnell>;rel="canonical"
+x-request-id: 4ztXhe
+vary: origin, access-control-request-method, access-control-request-headers
+access-control-allow-credentials: true
+

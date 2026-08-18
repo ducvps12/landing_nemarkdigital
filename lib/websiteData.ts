@@ -191,9 +191,11 @@ export const websiteTemplates: WebsiteTemplate[] = [
         time: '5-7 ngày',
         description: 'Mẫu website thời trang nữ cao cấp với thiết kế thanh lịch, tông màu hồng pastel sang trọng. Bộ sưu tập Xuân-Hè 2024, tích hợp Flash Sale, giỏ hàng và thanh toán online.',
         demoUrl: 'https://k-tech.net.vn',
-        image: '/projects/mockup-thoi-trang.png',
+        image: '/projects/fashion-hero.png',
         mainImages: [
-            '/projects/fashion.png',
+            '/projects/fashion-hero.png',
+            '/projects/fashion-detail.png',
+            '/projects/fashion-full.png',
         ],
         features: [
             'Tặng tên miền quốc tế .com',

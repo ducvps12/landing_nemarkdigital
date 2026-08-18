@@ -26,6 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/services/domain-hosting',
         '/services/vps',
         '/services/proxy',
+        '/services/infra-management',
+        '/services/system-security',
     ]
 
     // Solution pages

@@ -1,5 +1,7 @@
 'use client'
 
+import Image from 'next/image'
+
 export default function Partner() {
     const partners = [
         { name: 'Cloundinary', logo: 'https://upload.wikimedia.org/wikipedia/commons/b/b0/Cloudinary_logo_blue_0720_2x.png' },
@@ -38,10 +40,13 @@ export default function Partner() {
                             key={`first-${index}`}
                             className="flex-shrink-0 flex items-center justify-center hover:scale-110 transition-transform cursor-pointer p-2"
                         >
-                            <img
+                            <Image
                                 src={partner.logo}
                                 alt={partner.name}
+                                width={160}
+                                height={48}
                                 className="h-12 w-auto object-contain"
+                                unoptimized
                             />
                         </div>
                     ))}

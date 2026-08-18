@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import toast from 'react-hot-toast'
+import { useTranslations } from 'next-intl'
 
 interface ContactModalProps {
     isOpen: boolean
@@ -9,6 +10,7 @@ interface ContactModalProps {
 }
 
 export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
+    const t = useTranslations('contactModal')
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -18,15 +20,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
     })
     const [isSubmitting, setIsSubmitting] = useState(false)
 
-    const services = [
-        'Thiết kế Website',
-        'Thiết kế App',
-        'SEO & Marketing',
-        'Giải pháp Startup',
-        'Hạ tầng & Tài khoản số',
-        'Bảo trì & Nâng cấp',
-        'Khác'
-    ]
+    const serviceKeys = ['s1', 's2', 's3', 's4', 's5', 's6', 's7'] as const
 
     // Close on Escape key
     useEffect(() => {
@@ -74,7 +68,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
             const result = await response.json()
 
             if (response.ok) {
-                toast.success(result.message || 'Gửi yêu cầu thành công! Chúng tôi sẽ liên hệ với bạn sớm nhất.')
+                toast.success(result.message || t('successMessage'))
 
                 // Reset form and close modal after success
                 setTimeout(() => {
@@ -88,11 +82,10 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                     onClose()
                 }, 2000)
             } else {
-                toast.error(result.error || 'Có lỗi xảy ra. Vui lòng thử lại sau.')
+                toast.error(result.error || t('errorMessage'))
             }
         } catch (error) {
-            console.error('Submission error:', error)
-            toast.error('Có lỗi xảy ra. Vui lòng thử lại sau.')
+            toast.error(t('errorMessage'))
         } finally {
             setIsSubmitting(false)
         }
@@ -114,20 +107,18 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                 <div className="sticky top-0 z-10 text-white px-4 md:px-6 py-4 md:py-5 rounded-t-2xl" style={{ backgroundColor: '#0EA5E9' }}>
                     <div className="flex items-center justify-between">
                         <div>
-                            <h2 className="text-xl md:text-2xl font-display font-bold">Liên hệ tư vấn</h2>
-                            <p className="text-xs md:text-sm text-cyan-50 mt-1">Chúng tôi sẽ phản hồi trong vòng 15 phút</p>
+                            <h2 className="text-xl md:text-2xl font-display font-bold">{t('title')}</h2>
+                            <p className="text-xs md:text-sm text-cyan-50 mt-1">{t('subtitle')}</p>
                         </div>
                         <button
                             onClick={onClose}
                             className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/20 transition-colors"
-                            aria-label="Đóng"
+                            aria-label={t('close')}
                         >
                             <span className="material-icons text-2xl">close</span>
                         </button>
                     </div>
                 </div>
-
-
 
                 {/* Content Grid: Form + Image */}
                 <div className="grid grid-cols-1 lg:grid-cols-[60%_40%] gap-0">
@@ -135,8 +126,8 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                     <form onSubmit={handleSubmit} className="p-4 md:p-6 space-y-4 md:space-y-5 order-2 lg:order-1">
                         {/* Name */}
                         <div>
-                            <label htmlFor="name" className="block text-sm font-semibold text-slate-700 mb-2">
-                                Họ và tên <span className="text-red-500">*</span>
+                            <label htmlFor="modal-name" className="block text-sm font-semibold text-slate-700 mb-2">
+                                {t('nameLabel')} <span className="text-red-500">*</span>
                             </label>
                             <div className="relative">
                                 <span className="absolute left-3 top-1/2 -translate-y-1/2 material-icons-outlined text-slate-400 text-xl">
@@ -144,21 +135,21 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                                 </span>
                                 <input
                                     type="text"
-                                    id="name"
+                                    id="modal-name"
                                     name="name"
                                     value={formData.name}
                                     onChange={handleChange}
                                     required
                                     className="w-full pl-11 pr-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
-                                    placeholder="Nhập họ và tên của bạn"
+                                    placeholder={t('namePlaceholder')}
                                 />
                             </div>
                         </div>
 
                         {/* Email */}
                         <div>
-                            <label htmlFor="email" className="block text-sm font-semibold text-slate-700 mb-2">
-                                Email <span className="text-red-500">*</span>
+                            <label htmlFor="modal-email" className="block text-sm font-semibold text-slate-700 mb-2">
+                                {t('emailLabel')} <span className="text-red-500">*</span>
                             </label>
                             <div className="relative">
                                 <span className="absolute left-3 top-1/2 -translate-y-1/2 material-icons-outlined text-slate-400 text-xl">
@@ -166,7 +157,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                                 </span>
                                 <input
                                     type="email"
-                                    id="email"
+                                    id="modal-email"
                                     name="email"
                                     value={formData.email}
                                     onChange={handleChange}
@@ -179,8 +170,8 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
 
                         {/* Phone */}
                         <div>
-                            <label htmlFor="phone" className="block text-sm font-semibold text-slate-700 mb-2">
-                                Số điện thoại <span className="text-red-500">*</span>
+                            <label htmlFor="modal-phone" className="block text-sm font-semibold text-slate-700 mb-2">
+                                {t('phoneLabel')} <span className="text-red-500">*</span>
                             </label>
                             <div className="relative">
                                 <span className="absolute left-3 top-1/2 -translate-y-1/2 material-icons-outlined text-slate-400 text-xl">
@@ -188,7 +179,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                                 </span>
                                 <input
                                     type="tel"
-                                    id="phone"
+                                    id="modal-phone"
                                     name="phone"
                                     value={formData.phone}
                                     onChange={handleChange}
@@ -202,24 +193,24 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
 
                         {/* Service */}
                         <div>
-                            <label htmlFor="service" className="block text-sm font-semibold text-slate-700 mb-2">
-                                Dịch vụ quan tâm <span className="text-red-500">*</span>
+                            <label htmlFor="modal-service" className="block text-sm font-semibold text-slate-700 mb-2">
+                                {t('serviceLabel')} <span className="text-red-500">*</span>
                             </label>
                             <div className="relative">
                                 <span className="absolute left-3 top-1/2 -translate-y-1/2 material-icons-outlined text-slate-400 text-xl">
                                     category
                                 </span>
                                 <select
-                                    id="service"
+                                    id="modal-service"
                                     name="service"
                                     value={formData.service}
                                     onChange={handleChange}
                                     required
                                     className="w-full pl-11 pr-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all appearance-none bg-white cursor-pointer"
                                 >
-                                    <option value="">Chọn dịch vụ</option>
-                                    {services.map((service, index) => (
-                                        <option key={index} value={service}>{service}</option>
+                                    <option value="">{t('servicePlaceholder')}</option>
+                                    {serviceKeys.map((key) => (
+                                        <option key={key} value={t(`services.${key}`)}>{t(`services.${key}`)}</option>
                                     ))}
                                 </select>
                                 <span className="absolute right-3 top-1/2 -translate-y-1/2 material-icons text-slate-400 pointer-events-none">
@@ -230,21 +221,21 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
 
                         {/* Message */}
                         <div>
-                            <label htmlFor="message" className="block text-sm font-semibold text-slate-700 mb-2">
-                                Nội dung chi tiết
+                            <label htmlFor="modal-message" className="block text-sm font-semibold text-slate-700 mb-2">
+                                {t('messageLabel')}
                             </label>
                             <div className="relative">
                                 <span className="absolute left-3 top-3 material-icons-outlined text-slate-400 text-xl">
                                     message
                                 </span>
                                 <textarea
-                                    id="message"
+                                    id="modal-message"
                                     name="message"
                                     value={formData.message}
                                     onChange={handleChange}
                                     rows={4}
                                     className="w-full pl-11 pr-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all resize-none"
-                                    placeholder="Mô tả chi tiết về yêu cầu của bạn..."
+                                    placeholder={t('messagePlaceholder')}
                                 />
                             </div>
                         </div>
@@ -260,12 +251,12 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                                 {isSubmitting ? (
                                     <>
                                         <span className="material-icons animate-spin">refresh</span>
-                                        Đang gửi...
+                                        {t('submitting')}
                                     </>
                                 ) : (
                                     <>
                                         <span className="material-icons-outlined">send</span>
-                                        Gửi yêu cầu
+                                        {t('submitButton')}
                                     </>
                                 )}
                             </button>
@@ -276,13 +267,11 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                     <div className="relative hidden lg:flex items-center justify-center order-1 lg:order-2 overflow-hidden bg-gradient-to-br from-blue-50 to-cyan-50">
                         <img
                             src="/images/contact-consultation.png"
-                            alt="Tư vấn chuyên nghiệp Nemark"
+                            alt="Nemark consultation"
                             className="w-full h-full object-cover rounded-tr-2xl"
                         />
                     </div>
                 </div>
-
-
             </div>
 
             <style jsx>{`
@@ -300,32 +289,19 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                         transform: scale(1);
                     }
                 }
-                @keyframes slide-down {
-                    from {
-                        opacity: 0;
-                        transform: translateY(-10px);
-                    }
-                    to {
-                        opacity: 1;
-                        transform: translateY(0);
-                    }
-                }
                 .animate-fade-in {
                     animation: fade-in 0.2s ease-out;
                 }
                 .animate-scale-in {
                     animation: scale-in 0.3s ease-out;
                 }
-                .animate-slide-down {
-                    animation: slide-down 0.3s ease-out;
-                }
                 /* Hide scrollbar */
                 .scrollbar-hide {
-                    -ms-overflow-style: none;  /* IE and Edge */
-                    scrollbar-width: none;  /* Firefox */
+                    -ms-overflow-style: none;
+                    scrollbar-width: none;
                 }
                 .scrollbar-hide::-webkit-scrollbar {
-                    display: none;  /* Chrome, Safari and Opera */
+                    display: none;
                 }
             `}</style>
         </div>

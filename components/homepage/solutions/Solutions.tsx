@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 
@@ -79,11 +80,13 @@ export default function Solutions() {
                             data-aos-delay={index * 80}
                         >
                             {/* Background Image */}
-                            <img
+                            <Image
                                 src={service.image}
                                 alt={t(service.titleKey)}
-                                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                                loading="lazy"
+                                fill
+                                quality={90}
+                                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                className="object-cover transition-transform duration-700 group-hover:scale-110"
                             />
 
                             {/* Gradient Overlay */}

@@ -156,7 +156,7 @@ export default function WarrantyPolicyPage() {
             <h2>5. Liên hệ bảo hành</h2>
             <ul>
                 <li><strong>Email:</strong> support@nemarkdigital.com</li>
-                <li><strong>Hotline:</strong> 0914 659 183 (8h00 - 22h00 hàng ngày)</li>
+                <li><strong>Hotline:</strong> 0566 229 321 (8h00 - 22h00 hàng ngày)</li>
                 <li><strong>Zalo OA:</strong> Nemark Digital Solutions</li>
             </ul>
         </PolicyLayout>

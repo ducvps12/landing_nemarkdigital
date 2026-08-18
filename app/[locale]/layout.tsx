@@ -10,7 +10,7 @@ export const metadata: Metadata = {
         default: "Nemark - Thiết kế Website & Giải pháp Công nghệ",
         template: "%s | Nemark"
     },
-    description: "Nemark - Thiết kế Website chuẩn UX/UI, tối ưu chuyển đổi, SEO, App Mobile. Giải pháp công nghệ toàn diện cho doanh nghiệp. Liên hệ: 0914659183",
+    description: "Nemark - Thiết kế Website chuẩn UX/UI, tối ưu chuyển đổi, SEO, App Mobile. Giải pháp công nghệ toàn diện cho doanh nghiệp. Liên hệ: 0566229321",
     keywords: ["thiết kế website", "thiết kế app", "SEO", "digital marketing", "nemark", "công nghệ", "giải pháp số", "website design", "app design"],
     authors: [{ name: "Nemark" }],
     creator: "Nemark",
