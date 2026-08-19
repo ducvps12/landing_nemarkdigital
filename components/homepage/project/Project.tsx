@@ -69,12 +69,17 @@ export default function Project() {
                         centeredSlides={true}
                         slidesPerView="auto"
                         loop={true}
+                        speed={400}
+                        touchRatio={1.2}
+                        threshold={3}
+                        resistanceRatio={0.85}
+                        watchSlidesProgress={true}
                         coverflowEffect={{
-                            rotate: 30,
+                            rotate: 15,
                             stretch: 0,
-                            depth: 100,
+                            depth: 80,
                             modifier: 1,
-                            slideShadows: true,
+                            slideShadows: false,
                         }}
                         navigation
                         pagination={{ clickable: true }}
@@ -83,19 +88,20 @@ export default function Project() {
                         {filteredProjects.map((project, index) => (
                             <SwiperSlide key={index}>
                                 <Link href={`/mau-website/${project.slug}`}>
-                                    <div className="group relative bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 cursor-pointer transform hover:-translate-y-2" style={{ perspective: '1000px' }}>
+                                    <div className="group relative bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-2 select-none" style={{ perspective: '1000px', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'translate3d(0,0,0)' }}>
                                         {/* Image Container with Scroll Effect */}
                                         <div className="relative aspect-[3/4] overflow-hidden">
                                             <div className="image-scroll-container">
                                                 <img
                                                     src={project.image}
                                                     alt={project.title}
-                                                    className="w-full object-cover object-top"
+                                                    className="w-full object-cover object-top pointer-events-none"
+                                                    loading="lazy"
                                                 />
                                             </div>
 
                                             {/* Title at bottom - always visible */}
-                                            <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-slate-900 to-transparent">
+                                            <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent pointer-events-none">
                                                 <h4 className="text-white text-sm font-bold text-center">
                                                     {project.title}
                                                 </h4>
@@ -117,6 +123,9 @@ export default function Project() {
                 
                 .project-swiper .swiper-slide {
                     width: 350px !important;
+                    will-change: transform;
+                    backface-visibility: hidden;
+                    -webkit-backface-visibility: hidden;
                 }
                 
                 .project-swiper .swiper-button-next,
@@ -135,7 +144,6 @@ export default function Project() {
                     transform: scale(0.7);
                 }
                 
-                
                 .project-swiper .swiper-pagination-bullet-active {
                     background: #0EA5E9;
                 }
@@ -153,10 +161,11 @@ export default function Project() {
                     min-height: 100%;
                     transition: transform 4s ease-in-out;
                     transform: translateY(0);
+                    will-change: transform;
                 }
                 
                 .group:hover .image-scroll-container img {
-                    transform: translateY(calc(-100% + 100%));
+                    transform: translateY(calc(-100% + 350px));
                 }
             `}</style>
         </section>
