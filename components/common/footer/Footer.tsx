@@ -42,16 +42,37 @@ export default function Footer() {
                                 <h4 className="text-white font-bold text-sm mb-3 uppercase tracking-wider">
                                     {t('connectTitle')}
                                 </h4>
-                                <div className="flex gap-3">
-                                    <Link href="#" className="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                                <div className="flex gap-3 mb-4">
+                                    <Link href="#" className="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center hover:bg-primary transition-all hover:scale-110" title="Facebook">
                                         <span className="material-icons text-base">facebook</span>
                                     </Link>
-                                    <Link href="https://zalo.me/0566229321" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-all hover:scale-110">
+                                    <Link href="https://zalo.me/0566229321" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-all hover:scale-110" title="Zalo Support: 0566229321">
                                         <span className="material-icons text-base">chat</span>
                                     </Link>
-                                    <Link href="https://nemarkdigital.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center hover:bg-primary transition-all hover:scale-110">
+                                    <Link href="https://t.me/apicodex777_bot" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center hover:bg-sky-500 transition-all hover:scale-110" title="Telegram Bot: @apicodex777_bot">
+                                        <span className="material-icons text-base">send</span>
+                                    </Link>
+                                    <Link href="https://nemarkdigital.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center hover:bg-primary transition-all hover:scale-110" title="Website">
                                         <span className="material-icons text-base">language</span>
                                     </Link>
+                                </div>
+
+                                {/* Support Direct Info */}
+                                <div className="bg-slate-800/80 border border-slate-700/80 rounded-xl p-3 text-xs space-y-2">
+                                    <p className="text-slate-300 font-semibold text-xs border-b border-slate-700 pb-1 flex items-center gap-1.5">
+                                        <span className="material-icons text-primary text-sm">support_agent</span>
+                                        Tư vấn & Hỗ trợ kỹ thuật:
+                                    </p>
+                                    <div className="flex items-center gap-2 text-slate-300 hover:text-white">
+                                        <span className="material-icons text-blue-400 text-sm">chat</span>
+                                        <span>Zalo / Phone:</span>
+                                        <a href="https://zalo.me/0566229321" target="_blank" rel="noopener noreferrer" className="text-blue-400 font-bold hover:underline">0566 229 321</a>
+                                    </div>
+                                    <div className="flex items-center gap-2 text-slate-300 hover:text-white">
+                                        <span className="material-icons text-sky-400 text-sm">smart_toy</span>
+                                        <span>Telegram Bot:</span>
+                                        <a href="https://t.me/apicodex777_bot" target="_blank" rel="noopener noreferrer" className="text-sky-400 font-bold hover:underline">@apicodex777_bot</a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -141,6 +162,19 @@ export default function Footer() {
 
             {/* Floating Action Buttons */}
             <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-4">
+                {/* Telegram Bot */}
+                <Link
+                    href="https://t.me/apicodex777_bot"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group relative w-14 h-14 bg-sky-500 rounded-full flex items-center justify-center shadow-lg hover:bg-sky-600 transition-colors text-white"
+                >
+                    <span className="absolute right-full mr-4 bg-slate-800 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                        Telegram: @apicodex777_bot
+                    </span>
+                    <span className="material-icons text-3xl">send</span>
+                </Link>
+
                 {/* Zalo Chat */}
                 <Link
                     href="https://zalo.me/0566229321"
