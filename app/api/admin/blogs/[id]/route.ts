@@ -1,11 +1,15 @@
 import { NextResponse } from 'next/server'
 import { getBlogById, updateBlog, deleteBlog } from '@/lib/db/blogs'
+import { requireAdminSession } from '@/lib/auth/with-admin-auth'
 
 // GET single blog
 export async function GET(
     request: Request,
     { params }: { params: Promise<{ id: string }> }
 ) {
+    const { unauthorizedResponse } = await requireAdminSession()
+    if (unauthorizedResponse) return unauthorizedResponse
+
     try {
         const resolvedParams = await params
         const { data, error } = await getBlogById(parseInt(resolvedParams.id))
@@ -33,6 +37,9 @@ export async function PATCH(
     request: Request,
     { params }: { params: Promise<{ id: string }> }
 ) {
+    const { unauthorizedResponse } = await requireAdminSession()
+    if (unauthorizedResponse) return unauthorizedResponse
+
     try {
         const resolvedParams = await params
         const body = await request.json()
@@ -65,6 +72,9 @@ export async function DELETE(
     request: Request,
     { params }: { params: Promise<{ id: string }> }
 ) {
+    const { unauthorizedResponse } = await requireAdminSession()
+    if (unauthorizedResponse) return unauthorizedResponse
+
     try {
         const resolvedParams = await params
         const { error } = await deleteBlog(parseInt(resolvedParams.id))

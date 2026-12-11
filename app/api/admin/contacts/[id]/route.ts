@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getCustomerInfoById, deleteCustomerInfo } from '@/lib/db/customer-infos'
+import { requireAdminSession } from '@/lib/auth/with-admin-auth'
 
 export async function GET(
     request: NextRequest,
     { params }: { params: Promise<{ id: string }> }
 ) {
+    const { unauthorizedResponse } = await requireAdminSession()
+    if (unauthorizedResponse) return unauthorizedResponse
+
     try {
         const { id } = await params
         const result = await getCustomerInfoById(Number(id))
@@ -30,6 +34,9 @@ export async function DELETE(
     request: NextRequest,
     { params }: { params: Promise<{ id: string }> }
 ) {
+    const { unauthorizedResponse } = await requireAdminSession()
+    if (unauthorizedResponse) return unauthorizedResponse
+
     try {
         const { id } = await params
         const result = await deleteCustomerInfo(Number(id))

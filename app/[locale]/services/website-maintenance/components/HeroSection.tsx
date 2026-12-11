@@ -2,99 +2,72 @@
 
 import Image from 'next/image'
 import { useState } from 'react'
+import { ArrowRight } from 'lucide-react'
 import ContactModal from '@/components/common/modal/ContactModal'
+import CorporateTrustStrip from '@/components/common/sections/CorporateTrustStrip'
 
 export default function HeroSection() {
     const [isModalOpen, setIsModalOpen] = useState(false)
+
     return (
-        <section className="relative bg-primary overflow-hidden min-h-[66vh] flex items-center ">
-            {/* Background with subtle gradient */}
-            <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-primary"></div>
+        <section className="relative bg-gradient-to-br from-[#0F2854] via-[#1C4D8D] to-[#2563EB] overflow-hidden min-h-[72vh] flex items-center pt-24 pb-16">
+            <div className="absolute inset-0 pointer-events-none opacity-10 bg-[radial-gradient(#FFFFFF_1px,transparent_1px)] [background-size:24px_24px]" />
 
-            {/* Decorative elements */}
-            <div className="absolute top-20 left-10 w-72 h-72 bg-white/10 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-10 right-10 w-96 h-96 bg-cyan-300/20 rounded-full blur-3xl"></div>
-
-            <div className="relative max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-24">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-
+            <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16 w-full z-10">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                     {/* Left Content */}
-                    <div className="flex flex-col gap-8" data-aos="fade-right">
-                        {/* Main Heading */}
-                        <div className="flex flex-col gap-6">
-                            <h1 className="text-white text-3xl md:text-4xl lg:text-[2.75rem] font-extrabold leading-tight tracking-tight">
-                                Dịch vụ bảo trì & vận hành website chuyên nghiệp
-                            </h1>
+                    <div className="lg:col-span-7 flex flex-col gap-6" data-aos="fade-right">
+                        <span className="inline-flex items-center gap-2 w-fit px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-sky-100 text-xs font-bold uppercase tracking-wider">
+                            <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                            Giám sát &amp; Vận hành hệ thống 24/7
+                        </span>
 
-                            {/* Description with gradient keywords */}
-                            <p className="text-white/90 text-base md:text-lg leading-relaxed">
-                                Cung cấp dịch vụ booking báo chí trọn gói từ A – Z, giúp cá nhân & doanh nghiệp{' '}
-                                <span className="font-bold text-yellow-300">
-                                    TĂNG UY TÍN
-                                </span>
-                                ,{' '}
-                                <span className="font-bold text-green-300">
-                                    TẠO DỰNG NIỀM TIN
-                                </span>
-                                {' '}....................{' '}
-                                <span className="font-bold text-orange-300">
-                                    ĐỘ NHẬN DIỆN THƯƠNG HIỆU
-                                </span>.
-                            </p>
-                        </div>
+                        <h1 className="text-white text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+                            Dịch vụ Bảo Trì &amp; Vận Hành
+                            <span className="block text-amber-300 mt-1">Website Chuyên Nghiệp</span>
+                        </h1>
 
-                        {/* CTA Button */}
-                        <div className="flex flex-col sm:flex-row gap-4">
+                        <p className="text-sky-100 text-base md:text-lg leading-relaxed max-w-xl">
+                            Giải pháp chăm sóc kỹ thuật định kỳ, sao lưu dữ liệu tự động và giám sát Uptime 24/7 giúp website doanh nghiệp{' '}
+                            <strong className="text-white">vận hành ổn định</strong>, <strong className="text-white">bảo mật tối đa</strong> và xử lý sự cố tức thì.
+                        </p>
+
+                        <div className="flex flex-wrap gap-4 pt-1">
                             <button
                                 onClick={() => setIsModalOpen(true)}
-                                className="group relative bg-white hover:bg-gray-100 text-primary px-8 py-4 rounded-xl text-base font-bold transition-all duration-300 shadow-lg shadow-black/20 hover:shadow-xl hover:shadow-black/25 active:scale-[0.98] uppercase tracking-wider"
+                                className="group bg-amber-400 hover:bg-amber-300 text-[#0F2854] px-8 py-4 rounded-xl text-sm sm:text-base font-extrabold transition-all duration-300 shadow-lg hover:scale-[1.02] uppercase tracking-wider inline-flex items-center gap-2"
                             >
-                                <span className="relative z-10 flex items-center justify-center gap-2">
-                                    TƯ VẤN MIỄN PHÍ
-                                    <svg
-                                        className="w-5 h-5 transition-transform group-hover:translate-x-1"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        viewBox="0 0 24 24"
-                                    >
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                    </svg>
-                                </span>
+                                <span>TƯ VẤN MIỄN PHÍ</span>
+                                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                             </button>
                         </div>
 
-                        {/* Trust indicators */}
-                        <div className="flex items-center gap-6 pt-4">
-                            <div className="flex -space-x-2">
-                                {[1, 2, 3, 4].map((i) => (
-                                    <div
-                                        key={i}
-                                        className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary border-2 border-white flex items-center justify-center text-white text-xs font-bold"
-                                    >
-                                        {i}K+
-                                    </div>
-                                ))}
-                            </div>
-                            <p className="text-sm text-white/80">
-                                <span className="font-semibold text-white">500+</span> doanh nghiệp tin tưởng
-                            </p>
-                        </div>
+                        <CorporateTrustStrip
+                            theme="dark"
+                            badgeText="Cam kết Uptime 99.9%"
+                            stats={[{ value: '500+', label: 'website đang bảo trì ổn định' }]}
+                        />
                     </div>
 
-                    {/* Right Image - Model */}
-                    <div className="relative flex justify-center lg:justify-end" data-aos="fade-left">
-                        <div className="relative">
-                            {/* Glow effect behind image */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-primary-light/50 to-transparent rounded-full blur-2xl scale-90"></div>
-
-                            {/* Model Image */}
-                            <div className="relative w-full max-w-md lg:max-w-lg xl:max-w-xl">
+                    {/* Right Clean Browser-Framed Showcase */}
+                    <div className="lg:col-span-5 flex justify-center lg:justify-end" data-aos="fade-left">
+                        <div className="w-full max-w-[440px] rounded-2xl bg-white p-4 shadow-2xl border border-white/30">
+                            <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                                <div className="flex gap-1.5">
+                                    <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
+                                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                                </div>
+                                <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                                    ● Uptime 99.9% Active
+                                </span>
+                            </div>
+                            <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-slate-50">
                                 <Image
                                     src="/images/nemark-maintenance-hero.png"
-                                    alt="Chuyên gia tư vấn bảo trì website"
-                                    width={600}
-                                    height={700}
-                                    className="w-full h-auto object-contain drop-shadow-2xl"
+                                    alt="Chuyên gia bảo trì & vận hành website Nemark"
+                                    fill
+                                    className="object-contain p-2"
                                     priority
                                 />
                             </div>
@@ -103,14 +76,11 @@ export default function HeroSection() {
                 </div>
             </div>
 
-            {/* Bottom wave decoration */}
-            <div className="absolute bottom-0 left-0 right-0">
-                <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
-                    <path d="M0 60L60 55C120 50 240 40 360 35C480 30 600 30 720 32.5C840 35 960 40 1080 42.5C1200 45 1320 45 1380 45L1440 45V60H1380C1320 60 1200 60 1080 60C960 60 840 60 720 60C600 60 480 60 360 60C240 60 120 60 60 60H0Z" fill="white" />
-                </svg>
-            </div>
-
-            <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+            <ContactModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                defaultService="Bảo trì & Vận hành Website"
+            />
         </section>
     )
 }

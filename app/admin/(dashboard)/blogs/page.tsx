@@ -102,7 +102,10 @@ export default function BlogsPage() {
                         <thead className="bg-slate-50 border-b border-slate-200">
                             <tr>
                                 <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
-                                    Tiêu đề
+                                    Ảnh Thumbnail
+                                </th>
+                                <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
+                                    Tiêu đề & Mô tả
                                 </th>
                                 <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">
                                     Tác giả
@@ -118,9 +121,24 @@ export default function BlogsPage() {
                         <tbody className="divide-y divide-slate-200">
                             {blogs.map((blog) => (
                                 <tr key={blog.id} className="hover:bg-slate-50 transition-colors">
+                                    <td className="px-6 py-4 whitespace-nowrap">
+                                        {blog.image_url ? (
+                                            <div className="w-20 h-12 rounded-lg overflow-hidden bg-slate-100 border border-slate-200 shadow-sm relative group">
+                                                <img
+                                                    src={blog.image_url}
+                                                    alt={blog.title}
+                                                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                                                />
+                                            </div>
+                                        ) : (
+                                            <div className="w-20 h-12 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400 text-xs">
+                                                No img
+                                            </div>
+                                        )}
+                                    </td>
                                     <td className="px-6 py-4">
-                                        <div className="text-sm font-medium text-slate-900">{blog.title}</div>
-                                        <div className="text-sm text-slate-500 truncate max-w-md">{blog.meta_des}</div>
+                                        <div className="text-sm font-bold text-slate-900 line-clamp-1">{blog.title}</div>
+                                        <div className="text-xs text-slate-500 line-clamp-2 max-w-md mt-0.5">{blog.meta_des}</div>
                                     </td>
                                     <td className="px-6 py-4 text-sm text-slate-500">
                                         {blog.created_by}

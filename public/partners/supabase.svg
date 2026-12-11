@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50" fill="none">
+  <path d="M25.37 3.12C26.34 1.83 28.46 2.52 28.46 4.14V23.57H41.24C42.81 23.57 43.64 25.43 42.59 26.59L22.63 46.88C21.66 48.17 19.54 47.48 19.54 45.86V26.43H6.76C5.19 26.43 4.36 24.57 5.41 23.41L25.37 3.12Z" fill="url(#supabase-gradient)"/>
+  <text x="52" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#1E293B">supabase</text>
+  <defs>
+    <linearGradient id="supabase-gradient" x1="5" y1="25" x2="43" y2="25" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#24B47E"/>
+      <stop offset="1" stop-color="#3ECF8E"/>
+    </linearGradient>
+  </defs>
+</svg>

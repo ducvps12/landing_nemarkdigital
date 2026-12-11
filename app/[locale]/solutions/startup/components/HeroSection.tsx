@@ -86,28 +86,28 @@ export default function HeroSection({ onOpenContactModal }: HeroSectionProps) {
 
                     {/* Right - Image */}
                     <div className="flex justify-center lg:justify-end" data-aos="fade-left" data-aos-delay="200">
-                        <div className="relative">
+                        <div className="relative w-full max-w-[460px]">
                             {/* Glow effect */}
-                            <div className="absolute -inset-4 bg-white/10 rounded-3xl blur-xl"></div>
+                            <div className="absolute -inset-4 bg-white/15 rounded-3xl blur-xl pointer-events-none"></div>
 
                             {/* Image container */}
-                            <div className="relative bg-white/10 backdrop-blur-sm rounded-3xl p-6 border border-white/20">
-                                <div className="relative w-full max-w-[450px] aspect-square">
+                            <div className="relative bg-white/15 backdrop-blur-md rounded-3xl p-4 sm:p-5 border border-white/25 shadow-2xl">
+                                <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-900/20">
                                     <Image
                                         src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800&q=80"
                                         alt="Startup Solutions"
                                         fill
-                                        className="object-cover rounded-2xl"
+                                        className="object-cover"
                                         priority
                                     />
+                                </div>
 
-                                    {/* Floating badges */}
-                                    <div className="absolute -top-4 -right-4 bg-accent text-primary px-4 py-2 rounded-full font-bold text-sm shadow-lg animate-float">
-                                        MVP Ready
-                                    </div>
-                                    <div className="absolute -bottom-4 -left-4 bg-white text-primary px-4 py-2 rounded-full font-bold text-sm shadow-lg animate-float" style={{ animationDelay: '0.5s' }}>
-                                        Scale Fast
-                                    </div>
+                                {/* Floating badges placed outside clipped box on opposite corners */}
+                                <div className="absolute -top-3 -right-3 bg-accent text-slate-900 px-4 py-2 rounded-full font-bold text-xs sm:text-sm shadow-xl border border-amber-300 animate-float">
+                                    🚀 MVP Ready
+                                </div>
+                                <div className="absolute -bottom-3 -left-3 bg-white text-primary-dark px-4 py-2 rounded-full font-bold text-xs sm:text-sm shadow-xl border border-blue-100 animate-float" style={{ animationDelay: '0.6s' }}>
+                                    📈 Scale Fast
                                 </div>
                             </div>
                         </div>

@@ -1,17 +1,18 @@
 'use client'
 
-import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 
 export default function Partner() {
+    const t = useTranslations('partner')
     const partners = [
-        { name: 'Cloundinary', logo: 'https://upload.wikimedia.org/wikipedia/commons/b/b0/Cloudinary_logo_blue_0720_2x.png' },
-        { name: 'Supabase', logo: 'https://brandlogos.net/wp-content/uploads/2025/07/supabase-logo_brandlogos.net_wahxg-scaled.png' },
-        { name: 'VNPAY', logo: 'https://cdn.haitrieu.com/wp-content/uploads/2022/10/Logo-VNPAY-QR-1.png' },
-        { name: 'Google', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/1200px-Google_2015_logo.svg.png' },
-        { name: 'Amazon AWS', logo: 'https://cdn.worldvectorlogo.com/logos/amazon-web-services-1.svg' },
-        { name: 'DigitalOcean', logo: 'https://upload.wikimedia.org/wikipedia/commons/7/79/DigitalOcean_logo.png' },
-        { name: 'Vercel', logo: 'https://upload.wikimedia.org/wikipedia/commons/9/9a/Vercel_logo_2025.svg' },
-        { name: 'TikTok', logo: 'https://upload.wikimedia.org/wikipedia/en/thumb/a/a9/TikTok_logo.svg/2560px-TikTok_logo.svg.png' },
+        { name: 'Cloudinary', logo: '/partners/cloudinary.svg' },
+        { name: 'Supabase', logo: '/partners/supabase.svg' },
+        { name: 'VNPAY', logo: '/partners/vnpay.svg' },
+        { name: 'Google', logo: '/partners/google.svg' },
+        { name: 'Amazon AWS', logo: '/partners/aws.svg' },
+        { name: 'DigitalOcean', logo: '/partners/digitalocean.svg' },
+        { name: 'Vercel', logo: '/partners/vercel.svg' },
+        { name: 'TikTok', logo: '/partners/tiktok.svg' },
     ]
 
     return (
@@ -22,31 +23,28 @@ export default function Partner() {
                     className="text-center text-sm font-medium text-slate-500 uppercase tracking-widest"
                     data-aos="fade-up"
                 >
-                    Đối tác công nghệ của chúng tôi
+                    {t('title')}
                 </p>
             </div>
 
             {/* Marquee Container - Full Width */}
             <div className="relative w-full overflow-hidden">
                 {/* Gradient overlays for smooth edges */}
-                <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
-                <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
+                <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
+                <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
 
                 {/* Scrolling track */}
-                <div className="marquee-track flex gap-16 py-4">
+                <div className="marquee-track flex gap-16 py-4 items-center">
                     {/* First set of logos */}
                     {partners.map((partner, index) => (
                         <div
                             key={`first-${index}`}
-                            className="flex-shrink-0 flex items-center justify-center hover:scale-110 transition-transform cursor-pointer p-2"
+                            className="flex-shrink-0 flex items-center justify-center hover:scale-105 transition-transform duration-300 cursor-pointer px-4 opacity-85 hover:opacity-100"
                         >
-                            <Image
+                            <img
                                 src={partner.logo}
                                 alt={partner.name}
-                                width={160}
-                                height={48}
-                                className="h-12 w-auto object-contain"
-                                unoptimized
+                                className="h-10 w-auto max-w-[150px] object-contain select-none"
                             />
                         </div>
                     ))}
@@ -55,12 +53,12 @@ export default function Partner() {
                     {partners.map((partner, index) => (
                         <div
                             key={`second-${index}`}
-                            className="flex-shrink-0 flex items-center justify-center hover:scale-110 transition-transform cursor-pointer p-2"
+                            className="flex-shrink-0 flex items-center justify-center hover:scale-105 transition-transform duration-300 cursor-pointer px-4 opacity-85 hover:opacity-100"
                         >
                             <img
                                 src={partner.logo}
                                 alt={partner.name}
-                                className="h-12 w-auto object-contain"
+                                className="h-10 w-auto max-w-[150px] object-contain select-none"
                             />
                         </div>
                     ))}
@@ -78,7 +76,9 @@ export default function Partner() {
                 }
                 
                 .marquee-track {
-                    animation: marquee 30s linear infinite;
+                    display: flex;
+                    width: max-content;
+                    animation: marquee 25s linear infinite;
                     will-change: transform;
                 }
                 

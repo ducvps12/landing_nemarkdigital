@@ -30,12 +30,14 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   background: #F8FAFC !important;
   font-family: 'Be Vietnam Pro', sans-serif;
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 /* Dark mode overrides - only background, NOT text color */
@@ -43,13 +45,72 @@ html.dark body {
   background: #0F172A !important;
 }
 
-/* Ensure all sections inherit or use correct bg */
-html:not(.dark) section {
-  background: transparent;
+/* Global motion keyframes used across landing & service pages */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
-html.dark section {
-  background: transparent;
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes scanBeam {
+  0%, 100% {
+    transform: translateY(0%);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(100%);
+    opacity: 0.9;
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-gradient {
+  background-size: 200% auto;
+  animation: gradient 5s ease infinite;
+}
+
+.animate-shimmer {
+  animation: shimmerSweep 2.6s ease-in-out infinite;
+}
+
+.animate-scan {
+  animation: scanBeam 3.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-gradient,
+  .animate-shimmer,
+  .animate-scan {
+    animation: none !important;
+  }
 }
 
 h1,

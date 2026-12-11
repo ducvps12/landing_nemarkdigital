@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
+import { useSiteSettings } from '@/components/common/providers/SiteSettingsProvider'
 
 // Counter component with animation
 function AnimatedCounter({ value, duration = 2000 }: { value: string; duration?: number }) {
@@ -78,17 +79,18 @@ function AnimatedCounter({ value, duration = 2000 }: { value: string; duration?:
 
 export default function Introduction1() {
     const t = useTranslations('intro1')
+    const { settings } = useSiteSettings()
 
     const statsRow1 = [
-        { value: '16,868+', label: t('stats.customers') },
-        { value: '860+', label: t('stats.deployed') },
-        { value: '6+', label: t('stats.experience') },
+        { value: settings.statsClients || '16,868+', label: t('stats.customers') },
+        { value: settings.statsWebsites || '860+', label: t('stats.deployed') },
+        { value: settings.statsExperience || '6+', label: t('stats.experience') },
     ]
 
     const statsRow2 = [
-        { value: '5000+', label: t('stats.vps') },
-        { value: '500+', label: t('stats.systems') },
-        { value: '98%', label: t('stats.satisfaction') },
+        { value: settings.statsVps || '5000+', label: t('stats.vps') },
+        { value: settings.statsSystems || '500+', label: t('stats.systems') },
+        { value: settings.statsSatisfaction || '98%', label: t('stats.satisfaction') },
     ]
 
     return (

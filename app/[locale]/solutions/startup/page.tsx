@@ -40,7 +40,7 @@ export default function StartupPage() {
     const closeModal = () => setIsContactModalOpen(false)
 
     return (
-        <div className="min-h-screen bg-white text-slate-800">
+        <div className="min-h-screen overflow-x-hidden bg-white text-slate-800">
             {/* Header with Contact Modal trigger */}
             <Header onOpenContactModal={openModal} />
 

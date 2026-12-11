@@ -1,6 +1,10 @@
 import { Suspense } from 'react'
+import Link from 'next/link'
 import { getCourses, getCategories } from '@/lib/courses'
+import { isSupabaseConfigured } from '@/lib/supabase/server'
+import { getSiteSettings } from '@/lib/services/site-settings'
 import CourseCard from '@/components/courses/CourseCard'
+import UniversalLeadForm from '@/components/common/forms/UniversalLeadForm'
 
 interface PageProps {
     searchParams: Promise<{ category?: string; search?: string; level?: string; page?: string }>
@@ -8,6 +12,56 @@ interface PageProps {
 
 export default async function CoursesPage({ searchParams }: PageProps) {
     const params = await searchParams
+    const settings = await getSiteSettings()
+    const lmsReady = isSupabaseConfigured() && settings.enableCoursesModule
+
+    if (!lmsReady) {
+        return (
+            <main className="min-h-screen bg-slate-50 pt-24 pb-20 px-4 sm:px-6 lg:px-8">
+                <div className="max-w-5xl mx-auto">
+                    <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-900 text-white p-8 sm:p-12 shadow-2xl mb-10">
+                        <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-bold uppercase mb-4">
+                            Nemark Academy 2026
+                        </span>
+                        <h1 className="text-3xl sm:text-5xl font-black mb-4 leading-tight">
+                            Khóa Học Thực Chiến Vibe Coding &amp; Xây Dựng Hệ Thống AI
+                        </h1>
+                        <p className="text-blue-100 text-base sm:text-lg max-w-2xl leading-relaxed mb-6">
+                            Cổng học trực tuyến đang được nâng cấp lên phiên bản mới với giáo trình Next.js, Laravel, Tự động hóa thanh toán VietQR &amp; AI Agent. Đăng ký nhận thông báo mở lớp hoặc chuyển ngay sang Kho Mã Nguồn để bắt đầu dự án.
+                        </p>
+                        <div className="flex flex-wrap gap-3">
+                            <Link
+                                href="/mau-website"
+                                className="px-6 py-3 rounded-xl bg-white text-slate-900 font-bold text-sm hover:bg-blue-50 transition-all"
+                            >
+                                Xem Kho Mẫu &amp; Source Code →
+                            </Link>
+                            <Link
+                                href="/dich-vu/thiet-ke-website"
+                                className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm transition-all"
+                            >
+                                Dịch Vụ Thiết Kế Web
+                            </Link>
+                        </div>
+                    </div>
+
+                    <div className="max-w-xl mx-auto">
+                        <UniversalLeadForm
+                            serviceDefault="Đăng ký nhận lịch Khóa học Vibe Coding"
+                            sourcePage="/courses"
+                            variant="clean"
+                            title="Nhận Lịch Mở Lớp & Giáo Trình Miễn Phí"
+                            subtitle="Để lại SĐT/Zalo để nhận ưu đãi học phí sớm nhất"
+                            showEmail={true}
+                            showMessage={true}
+                            submitLabel="ĐĂNG KÝ NHẬN THÔNG TIN"
+                        />
+                    </div>
+                </div>
+            </main>
+        )
+    }
+
     const categories = await getCategories()
     const page = parseInt(params.page || '1')
     const limit = 12

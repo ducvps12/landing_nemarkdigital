@@ -1,20 +1,19 @@
 'use client'
 
-import { useState } from 'react'
 import Link from 'next/link'
-import { useTranslations } from 'next-intl'
+import { useTranslations, useLocale } from 'next-intl'
 import CTAWithForm from '@/components/common/cta/CTAWithForm'
+import { useSiteSettings } from '@/components/common/providers/SiteSettingsProvider'
 
 export default function Footer() {
     const t = useTranslations('footer')
-    const [email, setEmail] = useState('')
+    const isEn = useLocale() === 'en'
+    const { settings } = useSiteSettings()
 
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault()
-        // Handle email submission
-        console.log('Email submitted:', email)
-        setEmail('')
-    }
+    const cleanPhone = (settings.hotline || '0566229321').replace(/[^0-9]/g, '')
+    const cleanZalo = (settings.zaloPhone || settings.hotline || '0566229321').replace(/[^0-9]/g, '')
+    const teleUser = (settings.telegramBotUsername || '@cloudfy07').replace(/^@/, '')
+    const fbHref = settings.facebookUrl || '/about'
 
     return (
         <>
@@ -23,36 +22,58 @@ export default function Footer() {
 
             {/* Footer */}
             <footer suppressHydrationWarning className="bg-slate-900 text-slate-300 py-16 border-t border-slate-800">
-                <div className="w-full px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
                         {/* Column 1: Logo & Social */}
                         <div className="lg:col-span-1">
                             <div className="flex items-center gap-2 mb-6">
                                 <img
                                     src="/logo.jpg"
-                                    alt="Nemark Logo"
+                                    alt={`${settings.companyName} Logo`}
                                     className="w-10 h-10 rounded-lg object-cover"
                                 />
                                 <span className="font-display font-bold text-2xl text-white">
                                     Nemark
                                 </span>
                             </div>
-                            {/* Social Icons */}
+
                             <div className="mb-4">
                                 <h4 className="text-white font-bold text-sm mb-3 uppercase tracking-wider">
                                     {t('connectTitle')}
                                 </h4>
                                 <div className="flex gap-3 mb-4">
-                                    <Link href="#" className="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center hover:bg-primary transition-all hover:scale-110" title="Facebook">
+                                    <a
+                                        href={fbHref}
+                                        target={fbHref.startsWith('http') ? '_blank' : undefined}
+                                        rel={fbHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+                                        className="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center hover:bg-primary transition-all hover:scale-110"
+                                        title="Facebook"
+                                    >
                                         <span className="material-icons text-base">facebook</span>
-                                    </Link>
-                                    <Link href="https://zalo.me/0566229321" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-all hover:scale-110" title="Zalo Support: 0566229321">
+                                    </a>
+                                    <a
+                                        href={`https://zalo.me/${cleanZalo}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-all hover:scale-110"
+                                        title={`Zalo Support: ${settings.hotline}`}
+                                    >
                                         <span className="material-icons text-base">chat</span>
-                                    </Link>
-                                    <Link href="https://t.me/apicodex777_bot" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center hover:bg-sky-500 transition-all hover:scale-110" title="Telegram Bot: @apicodex777_bot">
+                                    </a>
+                                    <a
+                                        href={`https://t.me/${teleUser}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center hover:bg-sky-500 transition-all hover:scale-110"
+                                        title={`Telegram: @${teleUser}`}
+                                    >
                                         <span className="material-icons text-base">send</span>
-                                    </Link>
-                                    <Link href="https://nemarkdigital.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center hover:bg-primary transition-all hover:scale-110" title="Website">
+                                    </a>
+                                        <Link
+                                            href={isEn ? '/en' : '/'}
+                                            className="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center hover:bg-primary transition-all hover:scale-110"
+                                            title={isEn ? 'Nemark Home' : 'Trang chủ Nemark'}
+                                        >
                                         <span className="material-icons text-base">language</span>
                                     </Link>
                                 </div>
@@ -61,17 +82,31 @@ export default function Footer() {
                                 <div className="bg-slate-800/80 border border-slate-700/80 rounded-xl p-3 text-xs space-y-2">
                                     <p className="text-slate-300 font-semibold text-xs border-b border-slate-700 pb-1 flex items-center gap-1.5">
                                         <span className="material-icons text-primary text-sm">support_agent</span>
-                                        Tư vấn & Hỗ trợ kỹ thuật:
+                                        {t('supportTechLabel')}
                                     </p>
                                     <div className="flex items-center gap-2 text-slate-300 hover:text-white">
                                         <span className="material-icons text-blue-400 text-sm">chat</span>
-                                        <span>Zalo / Phone:</span>
-                                        <a href="https://zalo.me/0566229321" target="_blank" rel="noopener noreferrer" className="text-blue-400 font-bold hover:underline">0566 229 321</a>
+                                        <span>Zalo / Hotline:</span>
+                                        <a
+                                            href={`https://zalo.me/${cleanZalo}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="text-blue-400 font-bold hover:underline"
+                                        >
+                                            {settings.hotline}
+                                        </a>
                                     </div>
                                     <div className="flex items-center gap-2 text-slate-300 hover:text-white">
                                         <span className="material-icons text-sky-400 text-sm">smart_toy</span>
-                                        <span>Telegram Bot:</span>
-                                        <a href="https://t.me/apicodex777_bot" target="_blank" rel="noopener noreferrer" className="text-sky-400 font-bold hover:underline">@apicodex777_bot</a>
+                                        <span>Telegram:</span>
+                                        <a
+                                            href={`https://t.me/${teleUser}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="text-sky-400 font-bold hover:underline truncate"
+                                        >
+                                            @{teleUser}
+                                        </a>
                                     </div>
                                 </div>
                             </div>
@@ -79,24 +114,27 @@ export default function Footer() {
 
                         {/* Column 2: Thông tin */}
                         <div>
-                            <h4 className="text-white font-bold text-lg mb-4 uppercase tracking-wider border-b border-slate-700 pb-2 hover:text-primary transition-colors cursor-pointer">
+                            <h4 className="text-white font-bold text-lg mb-4 uppercase tracking-wider border-b border-slate-700 pb-2 hover:text-primary transition-colors">
                                 {t('infoTitle')}
                             </h4>
                             <ul className="space-y-2 text-sm">
                                 <li><Link href="/about" className="hover:text-primary hover:underline transition-colors">{t('info.about')}</Link></li>
+                                <li><Link href="/mau-website" className="hover:text-primary hover:underline transition-colors">{t('templatesLink')}</Link></li>
+                                <li><Link href="/projects" className="hover:text-primary hover:underline transition-colors">{t('info.partners')}</Link></li>
                                 <li><Link href="/about#team" className="hover:text-primary hover:underline transition-colors">{t('info.experts')}</Link></li>
-                                <li><Link href="/about#partners" className="hover:text-primary hover:underline transition-colors">{t('info.partners')}</Link></li>
                                 <li><Link href="/careers" className="hover:text-primary hover:underline transition-colors">{t('info.careers')}</Link></li>
                                 <li><Link href="#cta" className="hover:text-primary hover:underline transition-colors">{t('info.cooperation')}</Link></li>
                             </ul>
                         </div>
 
-                        {/* Column 3: Hỗ trợ */}
+                        {/* Column 3: Hỗ trợ & Pháp lý */}
                         <div>
-                            <h4 className="text-white font-bold text-lg mb-4 uppercase tracking-wider border-b border-slate-700 pb-2 hover:text-primary transition-colors cursor-pointer">
+                            <h4 className="text-white font-bold text-lg mb-4 uppercase tracking-wider border-b border-slate-700 pb-2 hover:text-primary transition-colors">
                                 {t('supportTitle')}
                             </h4>
                             <ul className="space-y-2 text-sm">
+                                <li><Link href="/ho-tro/dieu-khoan-su-dung" className="hover:text-primary hover:underline transition-colors">{t('support.terms')}</Link></li>
+                                <li><Link href="/ho-tro/cau-hoi-thuong-gap" className="hover:text-primary hover:underline transition-colors">{t('support.faq')}</Link></li>
                                 <li><Link href="/ho-tro/chinh-sach-bao-mat" className="hover:text-primary hover:underline transition-colors">{t('support.privacy')}</Link></li>
                                 <li><Link href="/ho-tro/chinh-sach-thanh-toan" className="hover:text-primary hover:underline transition-colors">{t('support.payment')}</Link></li>
                                 <li><Link href="/ho-tro/chinh-sach-bao-hanh" className="hover:text-primary hover:underline transition-colors">{t('support.warranty')}</Link></li>
@@ -107,9 +145,9 @@ export default function Footer() {
                             </ul>
                         </div>
 
-                        {/* Column 4: Dịch vụ (Services) */}
+                        {/* Column 4: Dịch vụ */}
                         <div>
-                            <h4 className="text-white font-bold text-lg mb-4 uppercase tracking-wider border-b border-slate-700 pb-2 hover:text-primary transition-colors cursor-pointer">
+                            <h4 className="text-white font-bold text-lg mb-4 uppercase tracking-wider border-b border-slate-700 pb-2 hover:text-primary transition-colors">
                                 {t('services')}
                             </h4>
                             <ul className="space-y-2 text-sm">
@@ -128,84 +166,94 @@ export default function Footer() {
                         </div>
                     </div>
 
-                    {/* Bộ Công Thương Badge */}
-                    <div className="border-t border-slate-800 mt-12 pt-8 flex justify-center">
-                        <a
-                            href="http://online.gov.vn/Home/WebDetails/118498"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-3 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg px-5 py-3 transition-colors group"
-                        >
-                            <img
-                                src="/images/bocongthuong.png"
-                                alt="Đã thông báo Bộ Công Thương"
-                                className="h-10 w-auto"
-                                onError={(e) => {
-                                    // Fallback if image doesn't exist - show icon instead
-                                    const target = e.target as HTMLImageElement;
-                                    target.style.display = 'none';
-                                }}
-                            />
-                            <div className="text-left">
-                                <p className="text-xs text-slate-400">Website đã thông báo với</p>
-                                <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors">BỘ CÔNG THƯƠNG</p>
-                            </div>
-                        </a>
-                    </div>
-
                     {/* Copyright */}
-                    <div className="mt-6 text-center text-sm text-slate-500">
-                        <p>{t('copyright')}</p>
+                    <div className="border-t border-slate-800 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-slate-500">
+                        <p>© {new Date().getFullYear()} {settings.companyName}. All rights reserved.</p>
+                        <p>{settings.supportEmail} • Hotline: {settings.hotline}</p>
                     </div>
                 </div>
             </footer>
 
-            {/* Floating Action Buttons */}
-            <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-4">
-                {/* Telegram Bot */}
-                <Link
-                    href="https://t.me/apicodex777_bot"
+            {/* Floating Quick Contact Dock */}
+            <div className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 flex flex-col gap-2.5 items-center">
+                {/* Telegram */}
+                <a
+                    href={`https://t.me/${teleUser}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group relative w-14 h-14 bg-sky-500 rounded-full flex items-center justify-center shadow-lg hover:bg-sky-600 transition-colors text-white"
+                    className="group relative w-11 h-11 md:w-12 md:h-12 rounded-2xl bg-gradient-to-br from-[#2AABEE] to-[#229ED9] flex items-center justify-center shadow-[0_8px_20px_-4px_rgba(34,158,217,0.5)] ring-1 ring-white/30 text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-4px_rgba(34,158,217,0.65)] active:scale-95"
+                    aria-label="Telegram"
                 >
-                    <span className="absolute right-full mr-4 bg-slate-800 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-                        Telegram: @apicodex777_bot
+                    <span className="absolute right-full mr-3 px-3 py-1.5 bg-slate-900/95 backdrop-blur-md text-white text-xs font-semibold rounded-lg shadow-xl border border-white/10 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none hidden md:block">
+                        {isEn ? `Telegram: @${teleUser}` : `Telegram: @${teleUser}`}
                     </span>
-                    <span className="material-icons text-3xl">send</span>
-                </Link>
+                    <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M19.72 4.35a1.2 1.2 0 0 0-1.26-.15L3.88 10.35a1.15 1.15 0 0 0 .06 2.15l3.64 1.25 1.4 4.48a.9.9 0 0 0 1.48.38l2.14-1.97 3.7 2.73a1.2 1.2 0 0 0 1.88-.72l2.18-13.15a1.2 1.2 0 0 0-.64-1.15zm-3.11 3.1-6.56 5.93a.6.6 0 0 0-.18.35l-.32 2.25-.92-2.96a.6.6 0 0 1 .27-.7l6.94-4.38c.38-.24.79.16.47.51z" />
+                    </svg>
+                </a>
 
-                {/* Zalo Chat */}
-                <Link
-                    href="https://zalo.me/0566229321"
+                {/* Zalo */}
+                <a
+                    href={`https://zalo.me/${cleanZalo}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group relative w-14 h-14 bg-blue-600 rounded-full flex items-center justify-center shadow-lg hover:bg-blue-700 transition-colors text-white"
+                    className="hidden md:flex group relative w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0084FF] to-[#005BE0] items-center justify-center shadow-[0_8px_20px_-4px_rgba(0,104,255,0.5)] ring-1 ring-white/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-4px_rgba(0,104,255,0.65)] active:scale-95"
+                    aria-label="Chat Zalo"
                 >
-                    <span className="absolute right-full mr-4 bg-slate-800 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-                        Chat Zalo
+                    <span className="absolute right-full mr-3 px-3 py-1.5 bg-slate-900/95 backdrop-blur-md text-white text-xs font-semibold rounded-lg shadow-xl border border-white/10 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none">
+                        Chat Zalo: {settings.hotline}
                     </span>
-                    <span className="material-icons text-3xl">chat</span>
-                </Link>
+                    <svg className="w-8 h-8" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                        <path
+                            d="M20 4C11.16 4 4 10.62 4 18.78c0 4.63 2.31 8.76 5.93 11.48-.34 2.11-1.39 4.35-1.55 4.66-.21.41.09.76.53.65 2.09-.53 4.67-1.69 6.03-2.55 1.59.47 3.29.74 5.06.74 8.84 0 16-6.62 16-14.78C36 10.62 28.84 4 20 4z"
+                            fill="#FFFFFF"
+                        />
+                        <text
+                            x="20"
+                            y="22.8"
+                            textAnchor="middle"
+                            fill="#0068FF"
+                            fontSize="11.2"
+                            fontWeight="800"
+                            fontFamily="system-ui, -apple-system, sans-serif"
+                            letterSpacing="-0.3"
+                        >
+                            Zalo
+                        </text>
+                    </svg>
+                </a>
 
-                {/* Phone */}
-                <Link
-                    href="tel:0566229321"
-                    className="group relative w-14 h-14 bg-primary rounded-full flex items-center justify-center shadow-lg hover:bg-primary-dark transition-all text-white animate-pulse hover:animate-none"
+                {/* Hotline */}
+                <a
+                    href={`tel:${cleanPhone}`}
+                    className="hidden md:flex group relative w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 items-center justify-center shadow-[0_8px_20px_-4px_rgba(16,185,129,0.5)] ring-1 ring-white/30 text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-4px_rgba(16,185,129,0.65)] active:scale-95"
+                    aria-label="Hotline"
                 >
-                    <span className="absolute right-full mr-4 bg-slate-800 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-                        {t('consultNow')}
+                    <span className="absolute -top-1 -right-1 flex h-3 w-3 pointer-events-none">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75" />
+                        <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-300 border-2 border-white" />
                     </span>
-                    <span className="material-icons text-3xl">phone_in_talk</span>
-                </Link>
+                    <span className="absolute right-full mr-3 px-3 py-1.5 bg-slate-900/95 backdrop-blur-md text-white text-xs font-semibold rounded-lg shadow-xl border border-white/10 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none">
+                        {t('consultNow')}: {settings.hotline}
+                    </span>
+                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M15.05 5A5 5 0 0 1 19 8.95M15.05 1A9 9 0 0 1 23 8.94" />
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                </a>
 
-                {/* Scroll to Top */}
+                {/* Scroll To Top */}
                 <button
                     onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                    className="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center shadow-md hover:bg-slate-600 transition-colors text-slate-300"
+                    className="group relative w-11 h-11 md:w-12 md:h-12 rounded-2xl bg-slate-900/90 hover:bg-slate-800 backdrop-blur-md flex items-center justify-center shadow-lg border border-white/15 text-slate-200 hover:text-white transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
                     aria-label="Scroll to top"
                 >
-                    <span className="material-icons">arrow_upward</span>
+                    <span className="absolute right-full mr-3 px-2.5 py-1 bg-slate-900/95 text-white text-xs font-medium rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none hidden md:block">
+                        {t('scrollTop')}
+                    </span>
+                    <svg className="w-5 h-5 fill-none stroke-current stroke-2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" />
+                    </svg>
                 </button>
             </div>
         </>

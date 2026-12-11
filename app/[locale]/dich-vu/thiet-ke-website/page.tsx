@@ -18,6 +18,7 @@ import WebsiteCommitment from '@/components/website-design/WebsiteCommitment'
 import WebsiteOptions from '@/components/website-design/WebsiteOptions'
 import WebsitePricing from '@/components/website-design/WebsitePricing'
 import WebsiteProcess from '@/components/website-design/WebsiteProcess'
+import QuickQuoteWidget from '@/components/common/estimator/QuickQuoteWidget'
 
 export default function WebsiteDesignServicePage() {
     const [isContactModalOpen, setIsContactModalOpen] = useState(false)
@@ -56,6 +57,9 @@ export default function WebsiteDesignServicePage() {
 
             {/* Pricing */}
             <WebsitePricing />
+
+            {/* Interactive Quick Quote Estimator */}
+            <QuickQuoteWidget />
 
             {/* Process */}
             <WebsiteProcess />

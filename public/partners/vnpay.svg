@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 50" fill="none">
+  <path d="M12 8L26 36L40 8H31L26 21L21 8H12Z" fill="#ED1C24"/>
+  <path d="M26 36L34 20L40 8H31L26 21L26 36Z" fill="#005BAA"/>
+  <text x="48" y="27" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#005BAA">VN<tspan fill="#ED1C24">PAY</tspan></text>
+  <text x="49" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="#ED1C24" letter-spacing="1.5">Scan to Pay</text>
+</svg>

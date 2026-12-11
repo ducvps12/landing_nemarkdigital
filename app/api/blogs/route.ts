@@ -1,19 +1,20 @@
-import { NextResponse } from 'next/server'
-import pool from '@/lib/mysql/connection'
-import { RowDataPacket } from 'mysql2'
+import { NextRequest, NextResponse } from 'next/server'
+import { getAllBlogs, getBlogById } from '@/lib/db/blogs'
 
-export async function GET() {
+export async function GET(request: NextRequest) {
     try {
-        const [rows] = await pool.execute<RowDataPacket[]>(
-            'SELECT id, title, meta_des, created_by, created_at, image_url FROM Blogs ORDER BY created_at DESC LIMIT 10'
-        )
+        const { searchParams } = new URL(request.url)
+        const limitParam = searchParams.get('limit')
+        const limit = limitParam ? Math.min(Math.max(parseInt(limitParam, 10) || 12, 1), 100) : 50
 
-        return NextResponse.json({ data: rows })
+        const { data, error } = await getAllBlogs()
+        if (error) {
+            return NextResponse.json({ error: 'Failed to fetch blogs' }, { status: 500 })
+        }
+
+        return NextResponse.json({ data: (data || []).slice(0, limit) })
     } catch (error) {
         console.error('Database error:', error)
-        return NextResponse.json(
-            { error: 'Failed to fetch blogs' },
-            { status: 500 }
-        )
+        return NextResponse.json({ error: 'Failed to fetch blogs' }, { status: 500 })
     }
 }

@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server'
+import { createClient, isSupabaseConfigured } from '@/lib/supabase/server'
 
 export interface Course {
     id: string
@@ -74,6 +74,7 @@ export interface Enrollment {
 // === READ FUNCTIONS ===
 
 export async function getCategories(): Promise<Category[]> {
+    if (!isSupabaseConfigured()) return []
     const supabase = await createClient()
     const { data } = await supabase
         .from('categories')
@@ -89,6 +90,7 @@ export async function getCourses(options?: {
     limit?: number
     offset?: number
 }): Promise<{ courses: Course[]; count: number }> {
+    if (!isSupabaseConfigured()) return { courses: [], count: 0 }
     const supabase = await createClient()
     let query = supabase
         .from('courses')

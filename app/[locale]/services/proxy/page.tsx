@@ -33,6 +33,7 @@ export default function ProxyPage() {
                 <WhyProxySection />
                 <PricingSection onOpenContactModal={() => setIsContactModalOpen(true)} />
                 <ProcessSection />
+                <CTAWithForm />
             </main>
             <Footer />
             <ContactModal

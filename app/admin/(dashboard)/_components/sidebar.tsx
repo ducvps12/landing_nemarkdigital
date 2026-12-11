@@ -30,6 +30,15 @@ const navItems: NavItem[] = [
         ),
     },
     {
+        name: 'Quản lý Khóa học',
+        href: '/admin/courses',
+        icon: (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+        ),
+    },
+    {
         name: 'Quản lý Khách hàng',
         href: '/admin/customers',
         icon: (
@@ -48,7 +57,16 @@ const navItems: NavItem[] = [
         ),
     },
     {
-        name: 'Quản lý Dự án',
+        name: 'Mẫu Web & Dự án tiêu biểu',
+        href: '/admin/portfolio',
+        icon: (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+            </svg>
+        ),
+    },
+    {
+        name: 'Dự án khách hàng (CRM)',
         href: '/admin/projects',
         icon: (
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -57,7 +75,7 @@ const navItems: NavItem[] = [
         ),
     },
     {
-        name: 'Quản lý Cài đặt',
+        name: 'Cài đặt & Thanh toán',
         href: '/admin/options',
         icon: (
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -118,7 +136,7 @@ const managementItems: NavItem[] = [
 
 export default function Sidebar() {
     const pathname = usePathname()
-    const [isCollapsed, setIsCollapsed] = useState(false)
+    const [isCollapsed, setIsCollapsed] = useState(true)
 
     const handleLogout = async () => {
         try {
@@ -164,6 +182,7 @@ export default function Sidebar() {
                             <Link
                                 key={item.href}
                                 href={item.href}
+                                onClick={() => setIsCollapsed(true)}
                                 className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-all ${isActive
                                     ? 'bg-gradient-to-r from-blue-600 to-cyan-600 shadow-lg'
                                     : 'hover:bg-slate-700/50'
@@ -186,6 +205,7 @@ export default function Sidebar() {
                             <Link
                                 key={item.href}
                                 href={item.href}
+                                onClick={() => setIsCollapsed(true)}
                                 className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-all ${isActive
                                     ? 'bg-gradient-to-r from-blue-600 to-cyan-600 shadow-lg'
                                     : 'hover:bg-slate-700/50'
@@ -215,7 +235,8 @@ export default function Sidebar() {
             {/* Mobile toggle button */}
             <button
                 onClick={() => setIsCollapsed(!isCollapsed)}
-                className="fixed top-4 left-4 z-50 lg:hidden bg-slate-900 text-white p-2 rounded-lg shadow-lg"
+                aria-label="Toggle admin menu"
+                className="fixed top-3 left-3 z-50 lg:hidden bg-slate-900 text-white p-2 rounded-lg shadow-md"
             >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />

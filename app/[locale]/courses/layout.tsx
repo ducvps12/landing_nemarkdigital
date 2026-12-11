@@ -1,8 +1,12 @@
 import type { Metadata } from 'next'
+import { generateRouteMetadata } from '@/lib/seo/metadata'
 
-export const metadata: Metadata = {
-    title: 'Khóa học Vibe Coding',
-    description: 'Khám phá các khóa học lập trình, game dev, web fullstack tại Nemark. Học cùng AI, thực hành dự án thực tế.',
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+    return generateRouteMetadata('courses', params)
 }
 
 export default function CoursesLayout({ children }: { children: React.ReactNode }) {

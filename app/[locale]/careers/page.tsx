@@ -228,7 +228,7 @@ export default function CareersPage() {
                 {/* Job Positions */}
                 <section id="positions" className="w-full py-20 bg-white">
                     <div className="max-w-7xl mx-auto px-4 md:px-8">
-                        <div className="text-center mb-16" data-aos="fade-up">
+                        <div className="text-center mb-12" data-aos="fade-up">
                             <h2 className="text-sm font-bold text-primary uppercase tracking-wider mb-2">
                                 Cơ hội nghề nghiệp
                             </h2>
@@ -236,90 +236,40 @@ export default function CareersPage() {
                                 Vị trí đang tuyển dụng
                             </h3>
                             <p className="text-slate-600 max-w-2xl mx-auto">
-                                Khám phá các vị trí phù hợp với kỹ năng và đam mê của bạn
+                                Cảm ơn bạn đã quan tâm đến cơ hội làm việc tại Nemark
                             </p>
                         </div>
 
-                        <div className="space-y-6">
-                            {jobPositions.map((job, index) => (
-                                <div
-                                    key={job.id}
-                                    className="bg-white border border-slate-200 rounded-2xl p-8 hover:shadow-xl transition-all duration-300"
-                                    data-aos="fade-up"
-                                    data-aos-delay={index * 100}
+                        {/* Thông báo đã tuyển đủ nhân sự */}
+                        <div className="max-w-3xl mx-auto bg-slate-50 border border-slate-200 rounded-3xl p-8 md:p-12 text-center shadow-sm" data-aos="fade-up">
+                            <div className="w-20 h-20 mx-auto mb-6 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+                                <span className="material-icons-outlined text-4xl">check_circle</span>
+                            </div>
+                            <span className="inline-block px-4 py-1.5 bg-green-100 text-green-700 text-xs font-bold uppercase tracking-wider rounded-full mb-4">
+                                Đã tuyển đủ chỉ tiêu
+                            </span>
+                            <h4 className="text-2xl md:text-3xl font-bold text-slate-900 mb-4">
+                                Hiện tại Nemark đã tuyển đủ nhân sự
+                            </h4>
+                            <p className="text-slate-600 leading-relaxed text-base md:text-lg max-w-xl mx-auto mb-8">
+                                Cảm ơn tất cả các ứng viên đã quan tâm và nộp hồ sơ. Đợt tuyển dụng hiện tại đã tạm đóng. Chúng tôi sẽ sớm mở lại đợt tuyển mới khi có nhu cầu mở rộng quy mô.
+                            </p>
+                            <div className="flex flex-wrap items-center justify-center gap-4">
+                                <button
+                                    onClick={() => setIsContactModalOpen(true)}
+                                    className="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-md hover:shadow-lg"
                                 >
-                                    <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
-                                        {/* Left: Job Info */}
-                                        <div className="flex-1">
-                                            <div className="flex flex-wrap items-center gap-3 mb-4">
-                                                <span className="px-3 py-1 bg-primary/10 text-primary text-sm font-semibold rounded-full">
-                                                    {job.department}
-                                                </span>
-                                                <span className="px-3 py-1 bg-slate-100 text-slate-700 text-sm font-medium rounded-full flex items-center gap-1">
-                                                    <span className="material-icons-outlined text-sm">location_on</span>
-                                                    {job.location}
-                                                </span>
-                                                <span className="px-3 py-1 bg-slate-100 text-slate-700 text-sm font-medium rounded-full">
-                                                    {job.type}
-                                                </span>
-                                            </div>
-
-                                            <h4 className="text-2xl font-bold text-slate-900 mb-3">
-                                                {job.title}
-                                            </h4>
-
-                                            <p className="text-slate-600 mb-6 leading-relaxed">
-                                                {job.description}
-                                            </p>
-
-                                            {/* Requirements */}
-                                            <div className="mb-6">
-                                                <h5 className="font-bold text-slate-900 mb-3 flex items-center gap-2">
-                                                    <span className="material-icons-outlined text-primary">checklist</span>
-                                                    Yêu cầu
-                                                </h5>
-                                                <ul className="space-y-2">
-                                                    {job.requirements.map((req, idx) => (
-                                                        <li key={idx} className="flex items-start gap-2 text-slate-600">
-                                                            <span className="material-icons-outlined text-sm text-primary mt-0.5">check_circle</span>
-                                                            <span>{req}</span>
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            </div>
-
-                                            {/* Benefits */}
-                                            <div>
-                                                <h5 className="font-bold text-slate-900 mb-3 flex items-center gap-2">
-                                                    <span className="material-icons-outlined text-primary">card_giftcard</span>
-                                                    Quyền lợi
-                                                </h5>
-                                                <ul className="space-y-2">
-                                                    {job.benefits.map((benefit, idx) => (
-                                                        <li key={idx} className="flex items-start gap-2 text-slate-600">
-                                                            <span className="material-icons-outlined text-sm text-green-500 mt-0.5">star</span>
-                                                            <span>{benefit}</span>
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            </div>
-                                        </div>
-
-                                        {/* Right: Salary & Apply */}
-                                        <div className="lg:w-64 flex-shrink-0">
-                                            <div className="bg-gradient-to-br from-primary-dark to-primary rounded-xl p-6 text-white text-center mb-4">
-                                                <div className="text-sm opacity-90 mb-2">Mức lương</div>
-                                                <div className="text-2xl font-bold">{job.salary}</div>
-                                                <div className="text-sm opacity-90 mt-1">VNĐ/tháng</div>
-                                            </div>
-                                            <button className="w-full bg-primary hover:bg-primary-dark text-white font-bold py-4 px-6 rounded-xl transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
-                                                <span className="material-icons-outlined">send</span>
-                                                <span>Ứng tuyển ngay</span>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            ))}
+                                    <span className="material-icons-outlined text-lg">mail</span>
+                                    <span>Gửi CV lưu hồ sơ chờ</span>
+                                </button>
+                                <a
+                                    href="/"
+                                    className="inline-flex items-center gap-2 bg-white border border-slate-200 text-slate-700 hover:text-primary hover:border-primary font-bold py-3.5 px-6 rounded-xl transition-all"
+                                >
+                                    <span className="material-icons-outlined text-lg">home</span>
+                                    <span>Về trang chủ</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </section>

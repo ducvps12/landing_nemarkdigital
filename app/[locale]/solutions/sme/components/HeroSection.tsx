@@ -10,8 +10,7 @@ export default function HeroSection({ onOpenContactModal }: HeroSectionProps) {
     return (
         <section
             data-hero
-            className="relative overflow-hidden min-h-[85vh] flex items-center -mt-0.5"
-            style={{ background: 'linear-gradient(135deg, #0077B6 0%, #0088cc 50%, #00a0e3 100%)' }}
+            className="relative overflow-hidden min-h-[80vh] flex items-center -mt-0.5 bg-gradient-to-br from-[#0F2854] via-[#1C4D8D] to-[#2563EB]"
         >
             {/* Background decorations */}
             <div className="absolute inset-0 overflow-hidden">
@@ -90,31 +89,29 @@ export default function HeroSection({ onOpenContactModal }: HeroSectionProps) {
                         </button>
                     </div>
 
-                    {/* Right - Image */}
+                    {/* Right - Framed Executive Window Card */}
                     <div className="flex justify-center lg:justify-end" data-aos="fade-left" data-aos-delay="200">
-                        <div className="relative">
-                            {/* Glow effect */}
-                            <div className="absolute -inset-4 bg-white/10 rounded-3xl blur-xl"></div>
-
-                            {/* Image container */}
-                            <div className="relative bg-white/10 backdrop-blur-sm rounded-3xl p-6 border border-white/20">
-                                <div className="relative w-[300px] h-[300px] sm:w-[350px] sm:h-[350px] md:w-[400px] md:h-[400px] lg:w-[450px] lg:h-[450px]">
+                        <div className="relative w-full max-w-[440px]">
+                            <div className="relative bg-white rounded-2xl p-4 shadow-2xl border border-white/40">
+                                <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                                    <div className="flex gap-1.5">
+                                        <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
+                                        <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                                    </div>
+                                    <span className="text-[11px] font-bold text-[#1C4D8D] bg-blue-50 px-2.5 py-0.5 rounded-full">
+                                        SME Digital Ecosystem
+                                    </span>
+                                </div>
+                                <div className="relative w-full aspect-square rounded-xl overflow-hidden bg-slate-50">
                                     <Image
                                         src="/images/nemark-consultation.png"
                                         alt="Giải pháp SME"
                                         fill
-                                        sizes="(max-width: 640px) 300px, (max-width: 768px) 350px, (max-width: 1024px) 400px, 450px"
-                                        className="object-contain rounded-2xl"
+                                        sizes="(max-width: 640px) 300px, (max-width: 1024px) 400px, 440px"
+                                        className="object-contain p-2"
                                         priority
                                     />
-
-                                    {/* Floating badges */}
-                                    <div className="absolute -top-4 -right-4 bg-[#F5C518] text-[#0077B6] px-4 py-2 rounded-full font-bold text-sm shadow-lg animate-float">
-                                        Build Fast
-                                    </div>
-                                    <div className="absolute -bottom-4 -left-4 bg-white text-[#0077B6] px-4 py-2 rounded-full font-bold text-sm shadow-lg animate-float" style={{ animationDelay: '0.5s' }}>
-                                        Scale Fast
-                                    </div>
                                 </div>
                             </div>
                         </div>

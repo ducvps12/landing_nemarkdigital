@@ -1,8 +1,12 @@
 import { NextResponse } from 'next/server'
 import { createBlog, getAllBlogs } from '@/lib/db/blogs'
+import { requireAdminSession } from '@/lib/auth/with-admin-auth'
 
 // GET all blogs
 export async function GET() {
+    const { unauthorizedResponse } = await requireAdminSession()
+    if (unauthorizedResponse) return unauthorizedResponse
+
     try {
         const { data, error } = await getAllBlogs()
 
@@ -22,6 +26,9 @@ export async function GET() {
 
 // POST create new blog
 export async function POST(request: Request) {
+    const { unauthorizedResponse } = await requireAdminSession()
+    if (unauthorizedResponse) return unauthorizedResponse
+
     try {
         const body = await request.json()
         const { title, meta_des, main_content, created_by, image_url } = body

@@ -1,209 +1,249 @@
 'use client'
 
-import Link from 'next/link'
 import { useState } from 'react'
+import { useLocale } from 'next-intl'
 import ContactModal from '@/components/common/modal/ContactModal'
+import OrderDepositModal from '@/components/common/modal/OrderDepositModal'
+import ServicePricingGrid, { PricingPackageItem } from '@/components/common/sections/ServicePricingGrid'
+import { useSiteSettings } from '@/components/common/providers/SiteSettingsProvider'
+import type { WebsiteTemplate } from '@/lib/websiteData'
 
 export default function WebsitePricing() {
+    const locale = useLocale()
+    const isEn = locale === 'en'
+    const prefix = isEn ? '/en' : ''
+    const { settings } = useSiteSettings()
     const [isModalOpen, setIsModalOpen] = useState(false)
-    const packages = [
+    const [selectedPackageService, setSelectedPackageService] = useState('')
+    const [depositTarget, setDepositTarget] = useState<WebsiteTemplate | null>(null)
+
+    const rate = settings.vndExchangeRate > 0 ? settings.vndExchangeRate : 25400
+    const depositK = Math.round((settings.depositAmount || 100000) / 1000)
+    const depositUsd = Math.max(1, Math.round((settings.depositAmount || 100000) / rate))
+    const toUsd = (vnd: number) => `$${Math.round(vnd / rate).toLocaleString('en-US')} USD`
+
+    const openConsultForPackage = (pkgName: string, salePrice: string) => {
+        setSelectedPackageService(
+            isEn ? `Web Design - ${pkgName} Plan (${salePrice})` : `Thiết kế Website - Gói ${pkgName} (${salePrice})`
+        )
+        setIsModalOpen(true)
+    }
+
+    const openDepositForPackage = (pkgName: string, salePrice: string) => {
+        setDepositTarget({
+            slug: `goi-website-${pkgName.toLowerCase()}`,
+            title: isEn ? `${pkgName} Website Design Plan (${salePrice})` : `Gói Thiết Kế Website ${pkgName} (${salePrice})`,
+            category: isEn ? 'Web Design' : 'Thiết kế Website',
+            categoryId: 'thiet-ke-website',
+            categoryLabel: isEn ? 'Business Plan' : 'Gói Doanh Nghiệp',
+            subcategories: [],
+            price: salePrice,
+            time: isEn
+                ? pkgName === 'BASIC' ? '2–3 days' : pkgName === 'PRO' ? '5–7 days' : '10–15 days'
+                : pkgName === 'BASIC' ? '2-3 ngày' : pkgName === 'PRO' ? '5-7 ngày' : '10-15 ngày',
+            description: isEn
+                ? `Lock exclusive package slot for ${pkgName} (${salePrice}) at Nemark`
+                : `Đặt cọc giữ suất ưu đãi gói Website ${pkgName} (${salePrice}) tại Nemark`,
+            demoUrl: `${prefix}/dich-vu/thiet-ke-website`,
+            image: '/banner/bannerwebsite.png',
+            mainImages: ['/banner/bannerwebsite.png'],
+            features: [],
+            details: [],
+            tags: [pkgName],
+            rating: 5.0,
+            likes: 120,
+        })
+    }
+
+    const secondaryCta = isEn
+        ? `Or reserve offer with $${depositUsd} deposit (PayPal / USDT / QR)`
+        : `Hoặc cọc ${depositK}k giữ suất ưu đãi ngay (VietQR)`
+    const primaryCta = isEn ? 'Request Free Consultation' : 'Đăng ký tư vấn ngay'
+
+    const basicPrice = isEn ? toUsd(1_500_000) : '1.500.000 VNĐ'
+    const proPrice = isEn ? toUsd(5_000_000) : '5.000.000 VNĐ'
+    const premiumPrice = isEn ? toUsd(12_000_000) : '12.000.000 VNĐ'
+
+    const packages: PricingPackageItem[] = [
         {
             name: 'BASIC',
-            originalPrice: '3.000.000 VNĐ',
-            salePrice: '1.500.000 VNĐ',
-            subtitle: '(Dành cho khách cần website đơn giản – nhanh – đủ dùng)',
-            icon: '🚀',
-            iconBg: 'bg-primary',
-            features: [
-                'Bàn giao trong 2–3 ngày',
-                'Sử dụng giao diện mẫu đẹp, chỉnh sửa theo thương hiệu',
-                'Backup dữ liệu hàng tuần',
-                'Băng thông không giới hạn',
-                'Hỗ trợ kỹ thuật 24/7',
-                'Hướng dẫn quản trị website',
-                'Hướng dẫn đăng bài viết / sản phẩm',
-                'Công cụ tối ưu SEO cơ bản',
-                'Bảo hành trọn đời',
-                'Tặng tên miền quốc tế .com / .net (1 năm)',
-                'Tặng hosting SSD 1GB',
-                'Tặng box chat hỗ trợ trực tuyến'
-            ],
-            bgColor: 'bg-white',
-            borderColor: 'border-primary',
-            buttonColor: 'bg-primary hover:bg-primary-dark text-white',
-            highlight: false
+            tier: 'basic',
+            originalPrice: isEn ? toUsd(3_000_000) : '3.000.000 VNĐ',
+            price: basicPrice,
+            subtitle: isEn
+                ? '(Ideal for startups & personal brands launching a fast, polished website)'
+                : '(Dành cho doanh nghiệp mới cần website tinh gọn – chuẩn thương hiệu)',
+            features: isEn
+                ? [
+                      '2–3 business day turnaround',
+                      'Tailored from premium template kit with your branding',
+                      'Automated weekly cloud backups',
+                      'Unlimited global bandwidth',
+                      '24/7 engineering & ticket support',
+                      'CMS dashboard onboarding & training',
+                      'Product / Blog publishing guide included',
+                      'Foundational On-Page Technical SEO setup',
+                      'Lifetime bug-fix warranty',
+                      'Free 1-year .com / .net international domain',
+                      'Free 1GB NVMe SSD cloud hosting',
+                      'Integrated live chat & Telegram alert box',
+                  ]
+                : [
+                      'Bàn giao trong 2–3 ngày',
+                      'Sử dụng giao diện mẫu đẹp, chỉnh sửa theo thương hiệu',
+                      'Backup dữ liệu hàng tuần',
+                      'Băng thông không giới hạn',
+                      'Hỗ trợ kỹ thuật 24/7',
+                      'Hướng dẫn quản trị website',
+                      'Hướng dẫn đăng bài viết / sản phẩm',
+                      'Công cụ tối ưu SEO cơ bản',
+                      'Bảo hành trọn đời',
+                      'Tặng tên miền quốc tế .com / .net (1 năm)',
+                      'Tặng hosting SSD 1GB',
+                      'Tặng box chat hỗ trợ trực tuyến',
+                  ],
+            ctaLabel: primaryCta,
+            secondaryCtaLabel: secondaryCta,
+            onSelect: () => openConsultForPackage('BASIC', basicPrice),
+            onSecondarySelect: () => openDepositForPackage('BASIC', basicPrice),
         },
         {
             name: 'PRO',
-            originalPrice: '10.000.000 VNĐ',
-            salePrice: '5.000.000 VNĐ',
-            subtitle: '(Dành cho doanh nghiệp muốn website đẹp – chuẩn SEO – dễ mở rộng)',
-            badge: 'PHỔ BIẾN NHẤT',
-            icon: '👑',
-            iconBg: 'bg-primary',
-            features: [
-                'Bàn giao 5–7 ngày',
-                'Thiết kế website theo nhu cầu – chỉnh sửa theo brand',
-                'Giao diện pro, tối ưu trải nghiệm người dùng',
-                'Tích hợp Form liên hệ – Form báo giá',
-                'Tối ưu tốc độ & SEO Onpage',
-                'Tương thích mọi thiết bị (Mobile – Tablet – PC)',
-                'Backup dữ liệu hàng tuần',
-                'Hỗ trợ 24/7',
-                'Công cụ SEO nâng cao + tối ưu hình ảnh',
-                'Hướng dẫn quản trị chi tiết',
-                'Giảm 10% khi làm website tiếp theo',
-                'Tặng tên miền quốc tế .com / .net',
-                'Tặng hosting SSD 2GB'
-            ],
-            bgColor: 'bg-white',
-            borderColor: 'border-primary',
-            buttonColor: 'bg-primary hover:bg-primary-dark text-white',
-            highlight: true
+            tier: 'pro',
+            originalPrice: isEn ? toUsd(10_000_000) : '10.000.000 VNĐ',
+            price: proPrice,
+            subtitle: isEn
+                ? '(Built for scaling companies needing Technical SEO & modular extensibility)'
+                : '(Dành cho doanh nghiệp tăng trưởng – chuẩn SEO – dễ mở rộng)',
+            badge: isEn ? 'MOST POPULAR' : 'PHỔ BIẾN NHẤT',
+            highlight: true,
+            features: isEn
+                ? [
+                      '5–7 business day agile delivery',
+                      'Custom-tailored layout matched closely to brand identity',
+                      'High-converting UX/UI engineered for retention',
+                      'Smart lead capture, quote & instant callback forms',
+                      'PageSpeed optimization & On-Page SEO tuning',
+                      'Pixel-perfect Mobile, Tablet & Desktop responsiveness',
+                      'Weekly automated cloud backups',
+                      '24/7 priority support',
+                      'Advanced Schema markup + AVIF/WebP compression',
+                      'Detailed admin handover documentation',
+                      '10% loyalty discount on subsequent web projects',
+                      'Free 1-year .com / .net domain registration',
+                      'Free 2GB high-speed NVMe SSD hosting',
+                  ]
+                : [
+                      'Bàn giao 5–7 ngày',
+                      'Thiết kế website theo nhu cầu – chỉnh sửa theo brand',
+                      'Giao diện pro, tối ưu trải nghiệm người dùng',
+                      'Tích hợp Form liên hệ – Form báo giá',
+                      'Tối ưu tốc độ & SEO Onpage',
+                      'Tương thích mọi thiết bị (Mobile – Tablet – PC)',
+                      'Backup dữ liệu hàng tuần',
+                      'Hỗ trợ 24/7',
+                      'Công cụ SEO nâng cao + tối ưu hình ảnh',
+                      'Hướng dẫn quản trị chi tiết',
+                      'Giảm 10% khi làm website tiếp theo',
+                      'Tặng tên miền quốc tế .com / .net',
+                      'Tặng hosting SSD 2GB',
+                  ],
+            ctaLabel: primaryCta,
+            secondaryCtaLabel: secondaryCta,
+            onSelect: () => openConsultForPackage('PRO', proPrice),
+            onSecondarySelect: () => openDepositForPackage('PRO', proPrice),
         },
         {
             name: 'PREMIUM',
-            originalPrice: '15.000.000 VNĐ',
-            salePrice: '12.000.000 VNĐ',
-            subtitle: '(Dành cho doanh nghiệp cần website cao cấp – chuẩn UI/UX – tối ưu chuyển đổi)',
-            icon: '💎',
-            iconBg: 'bg-white',
-            features: [
-                'Bàn giao trong 10–15 ngày',
-                'Thiết kế UI/UX riêng trên Figma (không dùng template)',
-                'Xây website theo ngành: dịch vụ – bán hàng – công ty – bất động sản…',
-                'Tối ưu SEO Technical (heading, schema, tốc độ 85–95)',
-                'Backup dữ liệu hàng tuần',
-                'Băng thông không giới hạn',
-                'Hỗ trợ 24/7 + đội kỹ thuật ưu tiên',
-                'Hướng dẫn quản trị chi tiết',
-                'Công cụ tối ưu chuyển đổi (CTA, form, popup, tracking)',
-                'Bảo hành trọn đời',
-                'Tặng hosting 3–5GB (giá trị 3.000.000–3.500.000/năm)',
-                'Tặng 1 tên miền quốc tế .com / .net',
-                'Tặng box chat chuyên nghiệp'
-            ],
-            bgColor: 'bg-primary-dark',
-            borderColor: 'border-primary-dark',
-            textColor: 'text-white',
-            buttonColor: 'bg-white hover:bg-slate-100 text-primary-dark',
-            highlight: false
-        }
+            tier: 'premium',
+            originalPrice: isEn ? toUsd(15_000_000) : '15.000.000 VNĐ',
+            price: premiumPrice,
+            subtitle: isEn
+                ? '(Flagship custom UX/UI crafted on Figma for enterprise conversion & full ownership)'
+                : '(Giải pháp doanh nghiệp cao cấp – UI/UX độc bản – tối ưu chuyển đổi)',
+            isDarkCard: true,
+            features: isEn
+                ? [
+                      '10–15 day custom sprint schedule',
+                      '100% bespoke Figma UI/UX design (zero pre-made templates)',
+                      'Industry-specific engineering: SaaS, E-Commerce, Corporate, Real Estate',
+                      'Full Technical SEO (Semantics, Schema, 85–95+ speed scores)',
+                      'Automated weekly backups & staging workflow',
+                      'Unmetered bandwidth & edge caching',
+                      '24/7 dedicated priority engineering squad',
+                      'Admin mastery & workflow training included',
+                      'Conversion suite (smart popups, CTAs, GA4 funnels)',
+                      'Lifetime maintenance warranty on shipped code',
+                      'Free 3–5GB NVMe Cloud Hosting (Year 1)',
+                      'Free 1 international .com / .net domain',
+                      'Integrated multi-channel Telegram & live support widget',
+                  ]
+                : [
+                      'Bàn giao trong 10–15 ngày',
+                      'Thiết kế UI/UX riêng trên Figma (không dùng template)',
+                      'Xây website theo ngành: dịch vụ – bán hàng – công ty – bất động sản…',
+                      'Tối ưu SEO Technical (heading, schema, tốc độ 85–95)',
+                      'Backup dữ liệu hàng tuần',
+                      'Băng thông không giới hạn',
+                      'Hỗ trợ 24/7 + đội kỹ thuật ưu tiên',
+                      'Hướng dẫn quản trị chi tiết',
+                      'Công cụ tối ưu chuyển đổi (CTA, form, popup, tracking)',
+                      'Bảo hành trọn đời',
+                      'Tặng hosting 3–5GB (giá trị 3.000.000–3.500.000/năm)',
+                      'Tặng 1 tên miền quốc tế .com / .net',
+                      'Tặng box chat chuyên nghiệp',
+                  ],
+            ctaLabel: primaryCta,
+            secondaryCtaLabel: secondaryCta,
+            onSelect: () => openConsultForPackage('PREMIUM', premiumPrice),
+            onSecondarySelect: () => openDepositForPackage('PREMIUM', premiumPrice),
+        },
     ]
 
     return (
-        <section className="py-16 lg:py-24 relative overflow-hidden" id="pricing">
-            {/* Background gradient */}
-            <div className="absolute inset-0 bg-gradient-to-br from-primary-light/30 via-blue-50 to-primary-light/20"></div>
+        <>
+            <ServicePricingGrid
+                id="pricing"
+                backgroundVariant="website-gradient"
+                title={isEn ? 'WEBSITE DESIGN PACKAGES' : 'BẢNG GIÁ THIẾT KẾ WEBSITE'}
+                subtitle={isEn ? '100% Satisfaction Money-Back Guarantee' : 'Hoàn Tiền 100% Nếu Bạn Không Hài Lòng'}
+                packages={packages}
+            />
 
-            {/* Decorative pattern */}
-            <div className="absolute inset-0 opacity-30">
-                <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(#4988C4_1px,transparent_1px)] [background-size:40px_40px]"></div>
-            </div>
+            <ContactModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                defaultService={selectedPackageService}
+                onOpenDeposit={(svcLabel) => {
+                    setIsModalOpen(false)
+                    const label = svcLabel || selectedPackageService || (isEn ? 'Nemark Web Design Plan' : 'Gói Website Nemark')
+                    setDepositTarget({
+                        slug: 'goi-website-tu-van',
+                        title: label,
+                        category: isEn ? 'Web Design' : 'Thiết kế Website',
+                        categoryId: 'thiet-ke-website',
+                        categoryLabel: isEn ? 'Business Plan' : 'Gói Doanh Nghiệp',
+                        subcategories: [],
+                        price: isEn ? 'Custom Plan' : 'Theo gói chọn',
+                        time: isEn ? '3 – 10 days' : '3 - 10 ngày',
+                        description: isEn ? `Reserve slot for ${label} at Nemark` : `Đặt cọc giữ suất ưu đãi ${label} tại Nemark`,
+                        demoUrl: `${prefix}/dich-vu/thiet-ke-website`,
+                        image: '/banner/bannerwebsite.png',
+                        mainImages: ['/banner/bannerwebsite.png'],
+                        features: [],
+                        details: [],
+                        tags: ['Website'],
+                        rating: 5.0,
+                        likes: 120,
+                    })
+                }}
+            />
 
-            {/* Decorative shapes */}
-            <div className="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-20 right-10 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-white/30 rounded-full blur-3xl"></div>
-
-            <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
-                {/* Section Header */}
-                <div className="text-center mb-16" data-aos="fade-up">
-                    <div className="flex items-center justify-center gap-4 mb-6">
-                        <div className="h-px w-16 bg-primary"></div>
-                        <h2 className="text-2xl md:text-3xl lg:text-4xl font-heading font-bold text-primary-dark">
-                            BẢNG GIÁ THIẾT KẾ WEBSITE
-                        </h2>
-                        <div className="h-px w-16 bg-primary"></div>
-                    </div>
-                    <p className="text-xl md:text-2xl text-accent font-semibold italic">
-                        Hoàn Tiền Nếu Bạn Không Hài Lòng
-                    </p>
-                </div>
-
-                {/* Pricing Cards */}
-                <div className="grid md:grid-cols-3 gap-8 lg:gap-6">
-                    {packages.map((pkg, index) => (
-                        <div
-                            key={index}
-                            className={`relative rounded-2xl transition-all duration-300 ${pkg.bgColor} border-2 ${pkg.borderColor} ${pkg.highlight ? 'shadow-2xl md:scale-105 md:-mt-4 md:mb-4' : 'shadow-lg hover:shadow-xl'
-                                }`}
-                            data-aos="fade-up"
-                            data-aos-delay={index * 100}
-                        >
-                            {/* Popular Badge */}
-                            {pkg.badge && (
-                                <div className="absolute -top-0 -right-0">
-                                    <div className="relative">
-                                        {/* Ribbon shape */}
-                                        <div className="bg-primary text-white text-xs font-bold px-4 py-2 rounded-tl-2xl rounded-br-2xl shadow-lg">
-                                            {pkg.badge}
-                                        </div>
-                                        {/* Small triangle shadow effect */}
-                                        <div className="absolute top-0 left-0 w-0 h-0 border-t-[20px] border-t-primary-dark border-r-[20px] border-r-transparent -ml-5"></div>
-                                    </div>
-                                </div>
-                            )}
-
-                            <div className="p-8">
-                                {/* Icon */}
-                                <div className="flex justify-center mb-6">
-                                    <div className={`w-16 h-16 ${pkg.iconBg} rounded-full flex items-center justify-center text-3xl shadow-lg`}>
-                                        {pkg.icon}
-                                    </div>
-                                </div>
-
-                                {/* Name & Price */}
-                                <div className="text-center mb-6">
-                                    <h3 className={`text-2xl font-bold mb-3 ${pkg.textColor || 'text-slate-800'}`}>
-                                        {pkg.name}
-                                    </h3>
-                                    <div className="mb-3">
-                                        {/* Original Price - Strikethrough */}
-                                        <p className={`text-base line-through ${pkg.textColor ? 'text-white/60' : 'text-gray-400'}`}>
-                                            {pkg.originalPrice}
-                                        </p>
-                                        {/* Sale Price - Highlighted */}
-                                        <p className={`text-2xl font-bold ${pkg.textColor ? 'text-amber-400' : 'text-red-500'}`}>
-                                            {pkg.salePrice}
-                                        </p>
-                                        <div className="w-24 h-1 bg-primary mx-auto mt-2"></div>
-                                    </div>
-                                    <p className={`text-sm italic ${pkg.textColor ? 'text-primary-light' : 'text-black'}`}>
-                                        {pkg.subtitle}
-                                    </p>
-                                </div>
-
-                                {/* Features */}
-                                <ul className="space-y-3 mb-8">
-                                    {pkg.features.map((feature, fIndex) => (
-                                        <li key={fIndex} className="flex items-start gap-3">
-                                            <span className={`flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center mt-0.5 ${pkg.highlight ? 'bg-red-500' : pkg.name === 'PREMIUM' ? 'bg-amber-400' : 'bg-red-500'
-                                                }`}>
-                                                <span className="material-icons text-white" style={{ fontSize: '14px' }}>check</span>
-                                            </span>
-                                            <span className={`text-sm leading-relaxed ${pkg.textColor || 'text-black'}`}>
-                                                {feature}
-                                            </span>
-                                        </li>
-                                    ))}
-                                </ul>
-
-                                {/* CTA Button */}
-                                <button
-                                    onClick={() => setIsModalOpen(true)}
-                                    className={`flex items-center justify-center gap-2 w-full py-3.5 text-center font-bold rounded-lg transition-all shadow-md hover:shadow-lg ${pkg.buttonColor}`}
-                                >
-                                    <span>Đăng kí ngay</span>
-                                    <span className="material-icons text-lg">arrow_circle_right</span>
-                                </button>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-
-            <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
-        </section>
+            <OrderDepositModal
+                isOpen={!!depositTarget}
+                onClose={() => setDepositTarget(null)}
+                template={depositTarget}
+            />
+        </>
     )
 }

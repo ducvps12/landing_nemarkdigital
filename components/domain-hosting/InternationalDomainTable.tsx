@@ -1,4 +1,9 @@
+'use client'
+
+import { useSiteSettings } from '@/components/common/providers/SiteSettingsProvider'
+
 export default function InternationalDomainTable() {
+    const { settings } = useSiteSettings()
     const intlDomains = [
         { tld: ".com", registration: "249,000đ", renewal: "319,000đ", transfer: "239,000đ" },
         { tld: ".net", registration: "169,000đ", renewal: "339,000đ", transfer: "276,000đ" },
@@ -75,7 +80,7 @@ export default function InternationalDomainTable() {
                         <strong className="text-primary">Lưu ý quan trọng:</strong> Không phải dịch vụ domain giá rẻ nào cũng đáng tin cậy và mang lại trải nghiệm tốt.
                         Tại Nemark, chúng tôi cam kết cung cấp tên miền chất lượng, đăng ký nhanh chóng và chi phí miết kiệm.
                         Nếu bạn đang tìm kiếm domain uy tín cho website cá nhân hoặc doanh nghiệp, hãy gọi hotline{' '}
-                        <strong className="text-primary">0566229321</strong> để được tư vấn chi tiết ngay hôm nay!
+                        <strong className="text-primary">{settings.hotline}</strong> để được tư vấn chi tiết ngay hôm nay!
                     </p>
                 </div>
 

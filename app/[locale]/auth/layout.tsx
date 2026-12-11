@@ -3,6 +3,10 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
     title: 'Đăng nhập',
     description: 'Đăng nhập vào tài khoản Nemark của bạn',
+    robots: {
+        index: false,
+        follow: false,
+    },
 }
 
 export default function AuthLayout({

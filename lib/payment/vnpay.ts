@@ -11,7 +11,7 @@ const vnpayConfig: VNPayConfig = {
     tmnCode: process.env.VNPAY_TMN_CODE || '',
     hashSecret: process.env.VNPAY_HASH_SECRET || '',
     url: process.env.VNPAY_URL || 'https://sandbox.vnpayment.vn/paymentv2/vpcpay.html',
-    returnUrl: process.env.VNPAY_RETURN_URL || 'https://nemark.vn/api/payment/vnpay/callback',
+    returnUrl: process.env.VNPAY_RETURN_URL || 'https://nemarkdigital.com/api/payment/vnpay/callback',
 }
 
 function sortObject(obj: Record<string, string>): Record<string, string> {

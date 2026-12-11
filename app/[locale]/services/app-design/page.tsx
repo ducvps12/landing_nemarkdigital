@@ -51,6 +51,7 @@ export default function AppDesignPage() {
             <ContactModal
                 isOpen={isContactModalOpen}
                 onClose={() => setIsContactModalOpen(false)}
+                defaultService="Thiết kế App Mobile - Nemark"
             />
         </div>
     )

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50" fill="none">
+  <path d="M42.8 19.4C41.3 11.2 34.2 5 25.6 5C17.5 5 10.7 10.4 8.7 17.8C3.8 19.3 0 23.9 0 29.4C0 36.3 5.7 42 12.6 42H41.5C47.3 42 52 37.3 52 31.5C52 25.9 47.7 21.4 42.8 19.4Z" fill="#3448C5"/>
+  <path d="M22 28.5L29 21.5L36 28.5H30.5V36H27.5V28.5H22Z" fill="white"/>
+  <text x="60" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#243763">Cloudinary</text>
+</svg>

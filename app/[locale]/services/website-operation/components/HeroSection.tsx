@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import ContactModal from '@/components/common/modal/ContactModal'
+import CorporateTrustStrip from '@/components/common/sections/CorporateTrustStrip'
 
 export default function HeroSection() {
     const [isModalOpen, setIsModalOpen] = useState(false)
@@ -79,34 +80,34 @@ export default function HeroSection() {
                         </div>
 
                         {/* Trust indicators */}
-                        <div className="flex items-center gap-6 pt-2">
-                            <div className="flex items-center gap-2">
-                                <div className="flex -space-x-2">
-                                    <div className="w-8 h-8 rounded-full bg-primary/20 border-2 border-primary/30 flex items-center justify-center text-primary text-xs">👤</div>
-                                    <div className="w-8 h-8 rounded-full bg-primary/20 border-2 border-primary/30 flex items-center justify-center text-primary text-xs">👤</div>
-                                    <div className="w-8 h-8 rounded-full bg-primary/20 border-2 border-primary/30 flex items-center justify-center text-primary text-xs">👤</div>
-                                </div>
-                                <p className="text-gray-700 text-sm">
-                                    <span className="font-bold text-primary">500+</span> Website đã nâng cấp
-                                </p>
-                            </div>
-                            <div className="text-gray-700 text-sm">
-                                <span className="font-bold text-primary">98%</span> Khách hàng hài lòng
-                            </div>
-                        </div>
+                        <CorporateTrustStrip
+                            badgeText="Chuẩn PageSpeed 90+"
+                            stats={[
+                                { value: '500+', label: 'Website đã nâng cấp' },
+                                { value: '98%', label: 'Khách hàng hài lòng' },
+                            ]}
+                        />
                     </div>
 
-                    {/* Right - Image */}
+                    {/* Right - Framed Executive Window Card */}
                     <div className="flex justify-center lg:justify-end" data-aos="fade-left">
-                        <div className="relative">
-                            <div className="absolute -inset-4 bg-white/10 rounded-2xl blur-xl"></div>
-                            <div className="relative bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/20">
+                        <div className="w-full max-w-[430px] rounded-2xl bg-white p-4 shadow-2xl border border-slate-200/80">
+                            <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                                <div className="flex gap-1.5">
+                                    <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
+                                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                                </div>
+                                <span className="text-[11px] font-bold text-primary-dark bg-blue-50 px-2.5 py-0.5 rounded-full">
+                                    Performance &amp; Security
+                                </span>
+                            </div>
+                            <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-slate-50">
                                 <Image
                                     src="/images/nemark-speed-optimization.png"
                                     alt="Tăng tốc và bảo mật website"
-                                    width={450}
-                                    height={450}
-                                    className="w-full max-w-[380px] h-auto object-contain drop-shadow-2xl"
+                                    fill
+                                    className="object-contain p-2"
                                 />
                             </div>
                         </div>

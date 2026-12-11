@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getAllProjects, getProjectStats, createProject } from '@/lib/db/projects'
+import { requireAdminSession } from '@/lib/auth/with-admin-auth'
 
 export async function GET() {
+    const { unauthorizedResponse } = await requireAdminSession()
+    if (unauthorizedResponse) return unauthorizedResponse
+
     try {
         const [projectsResult, statsResult] = await Promise.all([
             getAllProjects(),
@@ -23,6 +27,9 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+    const { unauthorizedResponse } = await requireAdminSession()
+    if (unauthorizedResponse) return unauthorizedResponse
+
     try {
         const body = await request.json()
         if (!body.project_name) {

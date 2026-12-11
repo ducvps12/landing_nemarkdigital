@@ -85,7 +85,7 @@ export default function Introduction2() {
                                 <h4 className="text-xl md:text-2xl font-extrabold text-white mb-3 drop-shadow-lg leading-tight">
                                     {card.title}
                                 </h4>
-                                <p className="text-white/90 text-sm leading-relaxed max-h-0 opacity-0 overflow-hidden group-hover:max-h-40 group-hover:opacity-100 transition-all duration-500 ease-in-out">
+                                <p className="text-white/90 text-sm leading-relaxed max-h-40 opacity-100 md:max-h-0 md:opacity-0 overflow-hidden md:group-hover:max-h-40 md:group-hover:opacity-100 transition-all duration-500 ease-in-out">
                                     {card.description}
                                 </p>
                             </div>
@@ -120,7 +120,7 @@ export default function Introduction2() {
                                 <h4 className="text-lg font-extrabold text-white mb-2 drop-shadow-lg">
                                     {card.title}
                                 </h4>
-                                <p className="text-white/90 text-xs leading-relaxed max-h-0 opacity-0 overflow-hidden group-hover:max-h-40 group-hover:opacity-100 transition-all duration-500 ease-in-out">
+                                <p className="text-white/90 text-xs leading-relaxed max-h-40 opacity-100 md:max-h-0 md:opacity-0 overflow-hidden md:group-hover:max-h-40 md:group-hover:opacity-100 transition-all duration-500 ease-in-out">
                                     {card.description}
                                 </p>
                             </div>

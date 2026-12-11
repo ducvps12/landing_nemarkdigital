@@ -1,56 +1,45 @@
+'use client'
+
+import { Rocket } from 'lucide-react'
+import ProblemsToSolutionsSection from '@/components/common/sections/ProblemsToSolutionsSection'
+
 export default function ProblemsSection() {
-    const problems = [
-        {
-            title: "Website load chậm",
-            description: "Trang web tải lâu, khách hàng rời bỏ trước khi xem nội dung"
-        },
-        {
-            title: "Giao diện<br />lỗi thời",
-            description: "Thiết kế cũ kỹ, không thu hút và giữ chân người dùng"
-        },
-        {
-            title: "Không dùng trên Mobile",
-            description: "Hiển thị lỗi trên điện thoại, mất phần lớn khách hàng"
-        },
-        {
-            title: "Cấu trúc không chuẩn SEO",
-            description: "Không xuất hiện trên Google, khó tiếp cận khách hàng mới"
-        },
-        {
-            title: "Tỷ lệ chuyển đổi thấp",
-            description: "Có traffic nhưng ít người thực hiện hành động mong muốn"
-        }
-    ]
-
     return (
-        <section className="py-16 bg-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 text-gray-900 uppercase">
-                    VẤN ĐỀ KHÁCH HÀNG THƯỜNG GẶP
-                </h2>
-                <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto text-lg md:text-xl">
-                    Những thách thức phổ biến khiến website của bạn mất cơ hội kinh doanh
-                </p>
-
-                {/* Horizontal layout - 5 columns */}
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
-                    {problems.map((problem, index) => (
-                        <div
-                            key={index}
-                            className="text-center group"
-                        >
-                            {/* Title */}
-                            <h3 className="font-bold text-xl md:text-2xl text-gray-900 mb-3 group-hover:text-primary transition-colors duration-300" dangerouslySetInnerHTML={{ __html: problem.title }}>
-                            </h3>
-
-                            {/* Description */}
-                            <p className="text-base font-medium text-gray-700 leading-relaxed">
-                                {problem.description}
-                            </p>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
+        <ProblemsToSolutionsSection
+            badge="Vấn đề thường gặp"
+            title="Thách thức phổ biến khiến website mất cơ hội kinh doanh"
+            subtitle="Nếu website của bạn đang gặp một trong các dấu hiệu dưới đây, đây là lúc cần tái cấu trúc toàn diện."
+            problems={[
+                {
+                    title: 'Website tải chậm',
+                    description: 'Trang phản hồi trên 4 giây khiến khách thoát ngay trước khi kịp xem sản phẩm.',
+                },
+                {
+                    title: 'Giao diện lỗi thời',
+                    description: 'Thiết kế cũ thiếu đồng bộ làm giảm uy tín doanh nghiệp ngay từ cái nhìn đầu tiên.',
+                },
+                {
+                    title: 'Lỗi hiển thị Mobile',
+                    description: 'Vỡ khung, chữ nhỏ hoặc nút bấm khó thao tác trên điện thoại — mất hơn 70% khách hàng.',
+                },
+                {
+                    title: 'Cấu trúc kém chuẩn SEO',
+                    description: 'Thiếu Heading, Schema và tốc độ xanh nên khó đạt thứ hạng cao trên Google.',
+                },
+                {
+                    title: 'Tỷ lệ chuyển đổi thấp',
+                    description: 'Có lượt truy cập nhưng bố cục CTA rối rắm, khách xem xong rời đi không để lại thông tin.',
+                },
+            ]}
+            solutionTitle="Tái Sinh & Tối Ưu Website Toàn Diện"
+            solutionHighlight="Chuẩn UX/UI & PageSpeed 90+"
+            solutionPoints={[
+                'Làm mới giao diện doanh nghiệp hiện đại',
+                'Tối ưu Core Web Vitals xanh trên Mobile & PC',
+                'Chuẩn hóa cấu trúc SEO & Schema JSON-LD',
+                'Thiết kế lại luồng chuyển đổi & form chốt đơn',
+            ]}
+            solutionIcon={Rocket}
+        />
     )
 }

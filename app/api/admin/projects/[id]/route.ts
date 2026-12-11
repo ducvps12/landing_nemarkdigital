@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getProjectById, updateProject, deleteProject } from '@/lib/db/projects'
+import { requireAdminSession } from '@/lib/auth/with-admin-auth'
 
 export async function GET(
     request: NextRequest,
     { params }: { params: Promise<{ id: string }> }
 ) {
+    const { unauthorizedResponse } = await requireAdminSession()
+    if (unauthorizedResponse) return unauthorizedResponse
+
     try {
         const { id } = await params
         const result = await getProjectById(Number(id))
@@ -22,6 +26,9 @@ export async function PUT(
     request: NextRequest,
     { params }: { params: Promise<{ id: string }> }
 ) {
+    const { unauthorizedResponse } = await requireAdminSession()
+    if (unauthorizedResponse) return unauthorizedResponse
+
     try {
         const { id } = await params
         const body = await request.json()
@@ -40,6 +47,9 @@ export async function DELETE(
     request: NextRequest,
     { params }: { params: Promise<{ id: string }> }
 ) {
+    const { unauthorizedResponse } = await requireAdminSession()
+    if (unauthorizedResponse) return unauthorizedResponse
+
     try {
         const { id } = await params
         const result = await deleteProject(Number(id))

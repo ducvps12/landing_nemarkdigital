@@ -1,13 +1,25 @@
 import "./globals.css";
 import "aos/dist/aos.css";
+import { headers } from "next/headers";
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  let htmlLang = "vi";
+  try {
+    const hdrs = await headers();
+    const xLocale = hdrs.get("x-locale") || hdrs.get("x-next-intl-locale") || "";
+    if (xLocale.toLowerCase().startsWith("en")) {
+      htmlLang = "en";
+    }
+  } catch {
+    htmlLang = "vi";
+  }
+
   return (
-    <html lang="vi" suppressHydrationWarning>
+    <html lang={htmlLang} suppressHydrationWarning>
       <head>
         {/* Favicon */}
         <link rel="icon" type="image/jpeg" href="/logo.jpg?v=2" sizes="any" />

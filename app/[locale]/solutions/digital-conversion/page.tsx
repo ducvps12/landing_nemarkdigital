@@ -33,7 +33,7 @@ export default function DigitalConversionPage() {
     }, [])
 
     return (
-        <div className="min-h-screen bg-white">
+        <div className="min-h-screen overflow-x-hidden bg-white">
             {/* Header */}
             <Header onOpenContactModal={() => setIsContactModalOpen(true)} />
 

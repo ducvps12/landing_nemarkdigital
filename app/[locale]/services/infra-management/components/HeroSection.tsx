@@ -1,9 +1,9 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import ContactModal from '@/components/common/modal/ContactModal'
+import CorporateTrustStrip from '@/components/common/sections/CorporateTrustStrip'
 
 export default function HeroSection() {
     const [isModalOpen, setIsModalOpen] = useState(false)
@@ -84,20 +84,14 @@ export default function HeroSection() {
                         </div>
 
                         {/* Trust indicators */}
-                        <div className="flex items-center gap-6 pt-2" data-aos="fade-up" data-aos-delay="600">
-                            <div className="flex items-center gap-2">
-                                <div className="flex -space-x-2">
-                                    <div className="w-8 h-8 rounded-full bg-primary/20 border-2 border-primary/30 flex items-center justify-center text-primary text-xs">👤</div>
-                                    <div className="w-8 h-8 rounded-full bg-primary/20 border-2 border-primary/30 flex items-center justify-center text-primary text-xs">👤</div>
-                                    <div className="w-8 h-8 rounded-full bg-primary/20 border-2 border-primary/30 flex items-center justify-center text-primary text-xs">👤</div>
-                                </div>
-                                <p className="text-gray-700 text-sm">
-                                    <span className="font-bold text-primary">200+</span> Doanh nghiệp tin tưởng
-                                </p>
-                            </div>
-                            <div className="text-gray-700 text-sm">
-                                <span className="font-bold text-primary">99.9%</span> Uptime cam kết
-                            </div>
+                        <div data-aos="fade-up" data-aos-delay="600">
+                            <CorporateTrustStrip
+                                badgeText="Hạ tầng chuẩn Enterprise"
+                                stats={[
+                                    { value: '200+', label: 'Doanh nghiệp tin tưởng' },
+                                    { value: '99.9%', label: 'Uptime cam kết' },
+                                ]}
+                            />
                         </div>
                     </div>
 

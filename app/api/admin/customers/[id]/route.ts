@@ -1,11 +1,15 @@
 import { NextResponse } from 'next/server'
 import { getCustomerInfoById, updateCustomerInfo } from '@/lib/db/customer-infos'
+import { requireAdminSession } from '@/lib/auth/with-admin-auth'
 
 // GET single customer
 export async function GET(
     request: Request,
     { params }: { params: Promise<{ id: string }> }
 ) {
+    const { unauthorizedResponse } = await requireAdminSession()
+    if (unauthorizedResponse) return unauthorizedResponse
+
     try {
         const resolvedParams = await params
         const { data, error } = await getCustomerInfoById(parseInt(resolvedParams.id))
@@ -33,6 +37,9 @@ export async function PATCH(
     request: Request,
     { params }: { params: Promise<{ id: string }> }
 ) {
+    const { unauthorizedResponse } = await requireAdminSession()
+    if (unauthorizedResponse) return unauthorizedResponse
+
     try {
         const resolvedParams = await params
         const body = await request.json()

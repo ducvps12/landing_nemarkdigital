@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 50" fill="none">
+  <text x="10" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="900" fill="#232F3E" letter-spacing="1.5">amazon</text>
+  <text x="10" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#232F3E" letter-spacing="0.5">web services</text>
+  <path d="M125 24C115 32 92 36 75 36C55 36 38 31 30 27C29 26.5 30.5 25.5 31.5 26.2C42 32.5 60 34.5 75 34.5C88 34.5 108 31.5 122 21.5C123.5 20.5 126 22.5 125 24Z" fill="#FF9900"/>
+  <path d="M127 19C125 20 121 20 119 20.5C118 20.7 118 19.5 119 19C121.5 17.5 126 17 128 17C129 17 129.5 18.5 129 20.5C128 24 125 27.5 123.5 28.5C122.5 29 122 28 122.5 27.2C123.5 25.5 125.5 22.5 127 19Z" fill="#FF9900"/>
+</svg>

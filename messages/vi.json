@@ -4,11 +4,16 @@
         "services": "Dịch vụ",
         "solutions": "Giải pháp cho Startup",
         "projects": "Dự án",
+        "templates": "Kho mẫu",
         "careers": "Tuyển dụng",
         "news": "Tin Tức",
         "contact": "Tư vấn ngay",
         "home": "Trang chủ",
         "contactUs": "Liên hệ",
+        "openMenu": "Mở menu điều hướng",
+        "closeMenu": "Đóng menu",
+        "chatZalo": "Chat Zalo",
+        "languageLabel": "Ngôn ngữ:",
         "servicesMenu": {
             "servicesTitle": "Dịch vụ",
             "webAppDesign": "Thiết kế Web App",
@@ -47,6 +52,7 @@
     },
     "banner": {
         "slide": "Slide",
+        "viewImage": "Xem ảnh",
         "ctaButton": "Tư vấn miễn phí",
         "slide1": {
             "badge": "Nemark Digital Solutions",
@@ -142,6 +148,17 @@
             }
         }
     },
+    "newsSection": {
+        "subtitle": "Blog & Tin tức",
+        "title": "Cập nhật kiến thức mới nhất",
+        "viewAll": "Xem tất cả",
+        "readMore": "Đọc thêm",
+        "loading": "Đang tải bài viết...",
+        "empty": "Chưa có bài viết nào"
+    },
+    "partner": {
+        "title": "Đối tác công nghệ của chúng tôi"
+    },
     "feedback": {
         "badge": "Khách hàng nói gì",
         "title": "Phản hồi từ đối tác",
@@ -186,7 +203,7 @@
             "education": "Giáo dục"
         },
         "projects": {
-            "p1": "WEBSITE MỸ PHẨM HÀNG CAO CẤP",
+            "p1": "WEBSITE MỸ PHẨM HÀN QUỐC GC NATURE",
             "p2": "WEBSITE TRANG SỨC",
             "p3": "WEBSITE BÁN BÓNG THỂ THAO",
             "p4": "WEBSITE BÁN MÁY PHA CÀ PHÊ",
@@ -194,7 +211,10 @@
             "p6": "WEBSITE THỜI TRANG NỮ",
             "p7": "WEBSITE CHO THUÊ - MUA BÁN SIM SỐ ĐẸP",
             "p8": "WEBSITE THIẾT BỊ THANG MÁY",
-            "p9": "WEBSITE KHÓA HỌC TARO"
+            "p9": "WEBSITE KHÓA HỌC TAROT",
+            "p10": "WEBSITE LUYỆN THI IELTS & TIẾNG ANH",
+            "p11": "WEBSITE HỌC TIẾNG TRUNG HSK & THƯƠNG MẠI",
+            "p12": "WEBSITE HỌC TIẾNG HÀN TOPIK & DU HỌC"
         }
     },
     "cta": {
@@ -339,6 +359,8 @@
         },
         "supportTitle": "HỖ TRỢ",
         "support": {
+            "terms": "Điều khoản sử dụng",
+            "faq": "Câu hỏi thường gặp (FAQ)",
             "privacy": "Chính sách bảo mật thông tin",
             "payment": "Chính sách thanh toán & Hoàn tiền",
             "warranty": "Chính sách bảo hành & Bảo trì",
@@ -347,6 +369,9 @@
             "invoice": "Hướng dẫn xuất hóa đơn VAT",
             "feedback": "Góp ý chất lượng dịch vụ"
         },
+        "supportTechLabel": "Tư vấn & Hỗ trợ kỹ thuật:",
+        "scrollTop": "Lên đầu trang",
+        "templatesLink": "Kho mẫu Website",
         "serviceLinks": {
             "websiteDesign": "Thiết kế Website",
             "appDesign": "Thiết kế App",

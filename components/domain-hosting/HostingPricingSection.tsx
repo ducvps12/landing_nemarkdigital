@@ -59,13 +59,15 @@ export default function HostingPricingSection() {
     return (
         <section className="py-16 bg-gray-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                {/* Title Bar */}
-                <div className="mb-12" data-aos="fade-up">
-                    <div className="bg-primary text-white text-center py-4 rounded-lg">
-                        <h2 className="text-2xl md:text-3xl font-bold">
-                            HOSTING
-                        </h2>
-                    </div>
+                {/* Clean Corporate Section Header */}
+                <div className="text-center max-w-2xl mx-auto mb-12" data-aos="fade-up">
+                    <span className="inline-block px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#1C4D8D] text-xs font-bold uppercase tracking-wider mb-3">
+                        Hạ tầng NVMe SSD Tốc độ cao
+                    </span>
+                    <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 uppercase">
+                        Bảng giá dịch vụ Hosting
+                    </h2>
+                    <div className="w-20 h-1 bg-primary mx-auto mt-3 rounded-full" />
                 </div>
 
                 {/* Hosting Plans Grid */}

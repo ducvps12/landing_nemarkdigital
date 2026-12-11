@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
             )
         }
 
-        const origin = request.headers.get('origin') || 'https://nemark.vn'
+        const origin = request.headers.get('origin') || 'https://nemarkdigital.com'
 
         const session = await createCheckoutSession({
             orderId: order.id,

@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import ContactModal from '@/components/common/modal/ContactModal'
+import CorporateTrustStrip from '@/components/common/sections/CorporateTrustStrip'
 
 export default function HeroSection() {
     const [isModalOpen, setIsModalOpen] = useState(false)
@@ -70,21 +71,13 @@ export default function HeroSection() {
                         </div>
 
                         {/* Trust indicators */}
-                        <div className="flex items-center gap-6 pt-2">
-                            <div className="flex items-center gap-2">
-                                <div className="flex -space-x-2">
-                                    <div className="w-8 h-8 rounded-full bg-primary/20 border-2 border-primary/30 flex items-center justify-center text-primary text-xs">👤</div>
-                                    <div className="w-8 h-8 rounded-full bg-primary/20 border-2 border-primary/30 flex items-center justify-center text-primary text-xs">👤</div>
-                                    <div className="w-8 h-8 rounded-full bg-primary/20 border-2 border-primary/30 flex items-center justify-center text-primary text-xs">👤</div>
-                                </div>
-                                <p className="text-gray-700 text-sm">
-                                    <span className="font-bold text-primary">300+</span> Hệ thống đã bảo mật
-                                </p>
-                            </div>
-                            <div className="text-gray-700 text-sm">
-                                <span className="font-bold text-primary">100%</span> An toàn tuyệt đối
-                            </div>
-                        </div>
+                        <CorporateTrustStrip
+                            badgeText="Bảo mật đa lớp Zero-Trust"
+                            stats={[
+                                { value: '300+', label: 'Hệ thống đã bảo mật' },
+                                { value: '100%', label: 'An toàn vận hành' },
+                            ]}
+                        />
                     </div>
 
                     {/* Right - Shield Illustration */}

@@ -26,7 +26,7 @@ export default async function DashboardLayout({
                 <Header adminName={session.loginName || 'Admin'} />
 
                 {/* Page content */}
-                <main className="p-6">
+                <main className="p-4 sm:p-6 overflow-x-hidden">
                     <div className="max-w-7xl mx-auto">
                         {children}
                     </div>

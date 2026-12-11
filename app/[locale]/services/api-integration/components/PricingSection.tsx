@@ -54,14 +54,14 @@ export default function PricingSection() {
     ]
 
     return (
-        <section className="py-16 md:py-20 bg-primary">
+        <section className="py-16 md:py-20 bg-slate-50">
             <div className="max-w-7xl mx-auto px-4 lg:px-8">
                 {/* Header */}
                 <div className="text-center mb-12" data-aos="fade-up">
                     <h2 className="text-primary text-2xl md:text-3xl lg:text-4xl font-extrabold leading-tight tracking-tight mb-2 uppercase">
                         Bảng giá dịch vụ
                     </h2>
-                    <div className="w-24 h-1.5 bg-white mx-auto rounded-full"></div>
+                    <div className="w-24 h-1.5 bg-primary mx-auto rounded-full"></div>
                 </div>
 
                 {/* Pricing Cards */}

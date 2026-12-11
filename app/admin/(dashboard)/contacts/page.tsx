@@ -27,6 +27,9 @@ export default function ContactsPage() {
     const [error, setError] = useState('')
     const [selectedContact, setSelectedContact] = useState<Contact | null>(null)
     const [deleting, setDeleting] = useState<number | null>(null)
+    const [convertingId, setConvertingId] = useState<number | null>(null)
+    const [convertedIds, setConvertedIds] = useState<number[]>([])
+    const [convertToast, setConvertToast] = useState<string | null>(null)
     const [filterService, setFilterService] = useState('')
 
     useEffect(() => {
@@ -58,6 +61,38 @@ export default function ContactsPage() {
             alert('Xóa thất bại')
         } finally {
             setDeleting(null)
+        }
+    }
+
+    const handleConvertToProject = async (contact: Contact) => {
+        setConvertingId(contact.id)
+        setConvertToast(null)
+        try {
+            const isDeposit = (contact.product || '').includes('[ĐẶT CỌC]')
+            const isApp = (contact.product || '').toLowerCase().includes('app')
+            const res = await fetch('/api/admin/projects', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    project_name: `${contact.product || 'Website'} - ${contact.fullname}`.slice(0, 150),
+                    client_name: contact.fullname,
+                    client_email: contact.email && contact.email !== 'Chưa cung cấp' ? contact.email : '',
+                    client_phone: contact.phone_number,
+                    project_type: isApp ? 'app' : 'website',
+                    status: 'planning',
+                    priority: isDeposit ? 'high' : 'medium',
+                    budget: isDeposit ? 3900000 : 0,
+                    paid_amount: isDeposit ? 100000 : 0,
+                    description: contact.customer_message || `Chuyển từ Lead #${contact.id}`,
+                }),
+            })
+            if (!res.ok) throw new Error('Không thể tạo dự án CRM')
+            setConvertedIds((prev) => [...prev, contact.id])
+            setConvertToast(`Đã chuyển "${contact.fullname}" thành Dự án CRM (xem tại /admin/projects)`)
+        } catch {
+            alert('Không thể chuyển đổi sang dự án CRM. Vui lòng thử lại!')
+        } finally {
+            setConvertingId(null)
         }
     }
 
@@ -128,6 +163,13 @@ export default function ContactsPage() {
                 ))}
             </div>
 
+            {convertToast && (
+                <div className="px-4 py-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs sm:text-sm font-semibold text-emerald-700 flex items-center justify-between gap-2">
+                    <span>{convertToast}</span>
+                    <a href="/admin/projects" className="underline font-bold whitespace-nowrap">Mở Dự án CRM →</a>
+                </div>
+            )}
+
             {/* Table */}
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
                 {error ? (
@@ -165,17 +207,26 @@ export default function ContactsPage() {
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-200">
-                                {filteredContacts.map((contact) => (
-                                    <tr key={contact.id} className="hover:bg-slate-50 transition-colors">
+                                {filteredContacts.map((contact) => {
+                                    const isDeposit = (contact.product || '').includes('[ĐẶT CỌC]')
+                                    const isConverted = convertedIds.includes(contact.id)
+                                    const cleanPhone = (contact.phone_number || '').replace(/[^0-9]/g, '')
+                                    return (
+                                    <tr key={contact.id} className={`${isDeposit ? 'bg-emerald-50/40 hover:bg-emerald-50' : 'hover:bg-slate-50'} transition-colors`}>
                                         <td className="px-6 py-4">
                                             <p className="text-sm font-semibold text-slate-900">{contact.fullname}</p>
+                                            {isDeposit && (
+                                                <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">
+                                                    KHÁCH ĐẶT CỌC
+                                                </span>
+                                            )}
                                         </td>
                                         <td className="px-6 py-4">
                                             <p className="text-sm text-slate-700">{contact.email}</p>
                                             <p className="text-xs text-slate-400">{contact.phone_number}</p>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${serviceBadgeColors[contact.product] || 'bg-slate-100 text-slate-700'}`}>
+                                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${isDeposit ? 'bg-emerald-100 text-emerald-800' : (serviceBadgeColors[contact.product] || 'bg-slate-100 text-slate-700')}`}>
                                                 {contact.product || 'N/A'}
                                             </span>
                                         </td>
@@ -185,31 +236,45 @@ export default function ContactsPage() {
                                             </p>
                                         </td>
                                         <td className="px-6 py-4 text-right">
-                                            <div className="flex items-center justify-end gap-2">
+                                            <div className="flex items-center justify-end gap-1.5 flex-wrap">
+                                                {cleanPhone && (
+                                                    <a
+                                                        href={`https://zalo.me/${cleanPhone}`}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-sky-700 bg-sky-50 rounded-lg hover:bg-sky-100 transition-colors"
+                                                    >
+                                                        Zalo
+                                                    </a>
+                                                )}
+                                                <button
+                                                    onClick={() => handleConvertToProject(contact)}
+                                                    disabled={convertingId === contact.id || isConverted}
+                                                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer disabled:opacity-60 ${
+                                                        isConverted
+                                                            ? 'bg-emerald-100 text-emerald-700'
+                                                            : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100'
+                                                    }`}
+                                                >
+                                                    {convertingId === contact.id ? '...' : isConverted ? '✓ Đã tạo CRM' : '+ CRM'}
+                                                </button>
                                                 <button
                                                     onClick={() => setSelectedContact(contact)}
-                                                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors"
+                                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors cursor-pointer"
                                                 >
-                                                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                                    </svg>
                                                     Xem
                                                 </button>
                                                 <button
                                                     onClick={() => handleDelete(contact.id)}
                                                     disabled={deleting === contact.id}
-                                                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-red-600 bg-red-50 rounded-lg hover:bg-red-100 transition-colors disabled:opacity-50"
+                                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-red-600 bg-red-50 rounded-lg hover:bg-red-100 transition-colors disabled:opacity-50 cursor-pointer"
                                                 >
-                                                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                                    </svg>
                                                     {deleting === contact.id ? '...' : 'Xóa'}
                                                 </button>
                                             </div>
                                         </td>
                                     </tr>
-                                ))}
+                                )})}
                             </tbody>
                         </table>
                     </div>
@@ -271,27 +336,42 @@ export default function ContactsPage() {
                         </div>
 
                         {/* Modal Footer */}
-                        <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+                        <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
                             <button
                                 onClick={() => handleDelete(selectedContact.id)}
                                 disabled={deleting === selectedContact.id}
-                                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-red-600 bg-red-50 rounded-lg hover:bg-red-100 transition-colors disabled:opacity-50"
+                                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-red-600 bg-red-50 rounded-lg hover:bg-red-100 transition-colors disabled:opacity-50 cursor-pointer"
                             >
                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                 </svg>
                                 Xóa liên hệ
                             </button>
-                            <a
-                                href={`tel:${selectedContact.phone_number}`}
-                                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-cyan-600 rounded-lg hover:shadow-lg transition-all"
-                            >
-                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                                </svg>
-                                Gọi ngay
-                            </a>
+                            <div className="flex flex-wrap items-center gap-2">
+                                <button
+                                    onClick={() => handleConvertToProject(selectedContact)}
+                                    disabled={convertingId === selectedContact.id || convertedIds.includes(selectedContact.id)}
+                                    className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors cursor-pointer disabled:opacity-60"
+                                >
+                                    {convertedIds.includes(selectedContact.id) ? '✓ Đã tạo Dự án CRM' : 'Chuyển Dự án CRM'}
+                                </button>
+                                <a
+                                    href={`tel:${selectedContact.phone_number}`}
+                                    className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-cyan-600 rounded-lg hover:shadow-lg transition-all"
+                                >
+                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                    </svg>
+                                    Gọi ngay
+                                </a>
+                            </div>
                         </div>
+                        {convertToast && (
+                            <div className="px-6 py-2.5 bg-emerald-50 border-t border-emerald-200 text-xs font-semibold text-emerald-700 flex items-center justify-between">
+                                <span>{convertToast}</span>
+                                <a href="/admin/projects" className="underline font-bold">Mở Dự án CRM →</a>
+                            </div>
+                        )}
                     </div>
                 </div>
             )}

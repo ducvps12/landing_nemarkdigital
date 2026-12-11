@@ -4,11 +4,16 @@
         "services": "Services",
         "solutions": "Startup Solutions",
         "projects": "Projects",
+        "templates": "Templates",
         "careers": "Careers",
         "news": "News",
         "contact": "Get a Quote",
         "home": "Home",
         "contactUs": "Contact Us",
+        "openMenu": "Open navigation menu",
+        "closeMenu": "Close menu",
+        "chatZalo": "Chat Zalo",
+        "languageLabel": "Language:",
         "servicesMenu": {
             "servicesTitle": "Services",
             "webAppDesign": "Web App Design",
@@ -47,6 +52,7 @@
     },
     "banner": {
         "slide": "Slide",
+        "viewImage": "View Image",
         "ctaButton": "Free Consultation",
         "slide1": {
             "badge": "Nemark Digital Solutions",
@@ -142,6 +148,17 @@
             }
         }
     },
+    "newsSection": {
+        "subtitle": "Blog & News",
+        "title": "Latest Technology Insights",
+        "viewAll": "View All",
+        "readMore": "Read More",
+        "loading": "Loading articles...",
+        "empty": "No articles available yet"
+    },
+    "partner": {
+        "title": "Our Technology Partners"
+    },
     "feedback": {
         "badge": "What clients say",
         "title": "Partner Feedback",
@@ -186,7 +203,7 @@
             "education": "Education"
         },
         "projects": {
-            "p1": "PREMIUM COSMETICS WEBSITE",
+            "p1": "GC NATURE KOREAN COSMETICS WEBSITE",
             "p2": "JEWELRY WEBSITE",
             "p3": "SPORTS BALL SALES WEBSITE",
             "p4": "COFFEE MACHINE SALES WEBSITE",
@@ -194,7 +211,10 @@
             "p6": "WOMEN'S FASHION WEBSITE",
             "p7": "SIM CARD RENTAL & SALES WEBSITE",
             "p8": "ELEVATOR EQUIPMENT WEBSITE",
-            "p9": "TARO COURSE WEBSITE"
+            "p9": "TAROT COURSE WEBSITE",
+            "p10": "IELTS & ENGLISH PREPARATION WEBSITE",
+            "p11": "CHINESE HSK & BUSINESS WEBSITE",
+            "p12": "KOREAN TOPIK & STUDY ABROAD WEBSITE"
         }
     },
     "cta": {
@@ -339,6 +359,8 @@
         },
         "supportTitle": "SUPPORT",
         "support": {
+            "terms": "Terms of Use",
+            "faq": "Frequently Asked Questions (FAQ)",
             "privacy": "Privacy Policy",
             "payment": "Payment & Refund Policy",
             "warranty": "Warranty & Maintenance Policy",
@@ -347,6 +369,9 @@
             "invoice": "VAT Invoice Guide",
             "feedback": "Service Quality Feedback"
         },
+        "supportTechLabel": "Consulting & Tech Support:",
+        "scrollTop": "Back to Top",
+        "templatesLink": "Website Templates",
         "serviceLinks": {
             "websiteDesign": "Website Design",
             "appDesign": "App Design",

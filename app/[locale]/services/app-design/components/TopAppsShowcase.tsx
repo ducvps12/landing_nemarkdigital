@@ -101,7 +101,7 @@ export default function TopAppsShowcase() {
     const activeDotIndex = ((currentIndex % totalSlides) + totalSlides) % totalSlides
 
     return (
-        <section className="py-16 lg:py-24 bg-white relative overflow-hidden">
+        <section id="app-samples" className="py-16 lg:py-24 bg-white relative overflow-hidden">
             <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
                 {/* Section Header */}
                 <div className="text-center mb-12" data-aos="fade-up">

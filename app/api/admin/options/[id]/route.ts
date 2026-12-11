@@ -1,11 +1,16 @@
 import { NextResponse } from 'next/server'
 import { getOptionById, updateOption } from '@/lib/db/options'
+import { requireAdminSession } from '@/lib/auth/with-admin-auth'
+import { invalidateSiteSettingsCache } from '@/lib/services/site-settings'
 
 // GET single option
 export async function GET(
     request: Request,
     { params }: { params: Promise<{ id: string }> }
 ) {
+    const { unauthorizedResponse } = await requireAdminSession()
+    if (unauthorizedResponse) return unauthorizedResponse
+
     try {
         const resolvedParams = await params
         const { data, error } = await getOptionById(parseInt(resolvedParams.id))
@@ -33,6 +38,9 @@ export async function PATCH(
     request: Request,
     { params }: { params: Promise<{ id: string }> }
 ) {
+    const { unauthorizedResponse } = await requireAdminSession()
+    if (unauthorizedResponse) return unauthorizedResponse
+
     try {
         const resolvedParams = await params
         const body = await request.json()
@@ -46,6 +54,7 @@ export async function PATCH(
             return NextResponse.json({ error: error.message }, { status: 500 })
         }
 
+        invalidateSiteSettingsCache()
         return NextResponse.json({ data })
     } catch (error) {
         console.error('Update option error:', error)

@@ -16,23 +16,24 @@ export default function HeroSection({ onOpenContactModal }: HeroSectionProps) {
                     className="object-cover"
                     priority
                 />
-                {/* Dark Gradient Overlay - fade from left to right */}
-                <div className="absolute inset-0 bg-gradient-to-r from-slate-900/95 via-slate-900/70 to-slate-900/30" />
+                {/* Dark Gradient Overlay - Enterprise Navy Scrim */}
+                <div className="absolute inset-0 bg-gradient-to-r from-[#0F2854]/95 via-[#0F2854]/75 to-[#1C4D8D]/35" />
             </div>
 
             {/* Content */}
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                 <div className="max-w-2xl" data-aos="fade-right">
-                    <span className="inline-block py-1 px-3 rounded-full bg-primary/20 text-white border border-primary/30 text-sm font-medium mb-6">
+                    <span className="inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-white/15 text-sky-100 border border-white/25 text-xs font-bold uppercase tracking-wider mb-5">
+                        <span className="w-2 h-2 rounded-full bg-amber-400" />
                         Nemark cung cấp giải pháp toàn diện
                     </span>
 
-                    <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 leading-tight">
-                        DỊCH VỤ HOSTING VÀ DOMAIN
+                    <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mb-3 leading-tight">
+                        DỊCH VỤ HOSTING &amp; DOMAIN
                     </h1>
 
-                    <p className="text-4xl md:text-5xl lg:text-6xl font-bold text-red-500 mb-6">
-                        UY TÍN CHẤT LƯỢNG CAO
+                    <p className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-amber-300 mb-6 tracking-tight">
+                        UY TÍN • TỐC ĐỘ CAO • BẢO MẬT 24/7
                     </p>
 
                     <p className="text-lg text-slate-300 mb-8 leading-relaxed">

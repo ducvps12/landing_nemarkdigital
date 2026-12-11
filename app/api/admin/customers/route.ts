@@ -1,8 +1,12 @@
 import { NextResponse } from 'next/server'
 import { getAllCustomerInfos } from '@/lib/db/customer-infos'
+import { requireAdminSession } from '@/lib/auth/with-admin-auth'
 
 // GET all customers
 export async function GET() {
+    const { unauthorizedResponse } = await requireAdminSession()
+    if (unauthorizedResponse) return unauthorizedResponse
+
     try {
         const { data, error } = await getAllCustomerInfos()
 

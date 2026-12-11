@@ -104,9 +104,9 @@ export default function LegalChecklistPage() {
     })
 
     return (
-        <div className="space-y-6">
-            <div className="bg-gradient-to-r from-amber-600 to-orange-600 rounded-xl p-8 text-white">
-                <h1 className="text-3xl font-bold mb-2">⚖️ Checklist Pháp Lý</h1>
+        <div className="space-y-6 overflow-x-hidden">
+            <div className="bg-gradient-to-r from-amber-600 to-orange-600 rounded-xl p-5 sm:p-8 text-white">
+                <h1 className="text-2xl sm:text-3xl font-bold mb-2">⚖️ Checklist Pháp Lý</h1>
                 <p className="text-amber-100">Theo dõi tuân thủ pháp luật, deadline BHXH, thuế, giấy phép — Nemark Digital Solutions</p>
             </div>
 
@@ -164,8 +164,8 @@ export default function LegalChecklistPage() {
                                 item.priority === 'high' ? 'border-l-orange-500' :
                                     item.priority === 'medium' ? 'border-l-yellow-500' : 'border-l-slate-300'
                             } border border-slate-200`}>
-                            <div className="flex items-start justify-between gap-4">
-                                <div className="flex items-start gap-3 flex-1">
+                            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                                <div className="flex items-start gap-3 flex-1 min-w-0">
                                     <button onClick={() => toggleStatus(item)} className={`mt-1 w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors ${item.status === 'completed' ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 hover:border-blue-400'
                                         }`}>
                                         {item.status === 'completed' && <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>}
